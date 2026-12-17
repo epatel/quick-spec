@@ -1,0 +1,81 @@
+# QSpec
+
+A compact notation for telling AI agents what to build.
+
+You describe a thing once, in a **spec**. A **lens** says what each part of it becomes: a database, an API, a screen,
+a C program. One spec goes through many lenses.
+
+```mermaid
+flowchart LR
+  S[ledger.qspec] --> D[ledger.cli.qspec]
+  X[ext/cli.qspec] --> D
+  D --> A((AI agent))
+  L1[lens c] --> A
+  L2[lens rust] --> A
+  A --> C[C program]
+  A --> R[Rust program]
+```
+
+The idea comes from C macros, where one file of declarations can be included many times and mean something new each time.
+
+## A taste
+
+```
+thing Account
+  name: text, unique, 1 to 20 characters from a-z 0-9 and -
+
+thing Limited is Account                 # is-a
+  floor: int, -100000000000 to 0
+  rule balance is never below floor
+
+thing Ledger
+  has accounts: Account*                 # has-a
+
+do open(ledger: Ledger, name)
+  fail exists "Account {name} already exists" if ledger has an account called name
+  create Account(name) in ledger
+```
+
+A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so the agent must ask.
+
+[QSPEC.md](QSPEC.md) describes the whole language in a few minutes of reading.
+
+## What is here
+
+| Path | Holds |
+|---|---|
+| `QSPEC.md` | The language |
+| `ext/` | Extra words for one field: `ui`, `api`, `cli` |
+| `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, and `program`, the base of the last two |
+| `examples/board/` | A team task board: spec, UI details and API details. Nothing built yet |
+| `examples/ledger/` | A money ledger for the command line, built in C and in Rust from the same spec |
+
+## Use it
+
+There is no tool to install. Ask an AI agent, for example:
+
+> Read QSPEC.md, then examples/board/make.qspec and the files it uses. Carry out the line `make ui from board.ui into board.html`.
+
+To check a program against its spec later:
+
+> Read QSPEC.md, then examples/ledger/make.qspec and the files it uses. The spec is the authority. Report every place where the programs in c/ and rust/ differ from it. Change nothing.
+
+## Try the ledger
+
+Needs a C compiler, `make`, Rust 1.87 or newer, and Python 3. Only tested on macOS.
+
+```sh
+make -C examples/ledger/c all test
+(cd examples/ledger/rust && cargo build --release && cargo test)
+python3 examples/ledger/accept.py c=$PWD/examples/ledger/c/ledger rust=$PWD/examples/ledger/rust/target/release/ledger
+```
+
+The last command runs the same checks on both programs, then compares them on 1,600 random commands.
+
+## Status
+
+A draft; the notation still changes.
+
+- Agents that saw only the QSpec files built the ledger in C and in Rust, from draft 0.3. The two programs behave the same in the tests.
+- An agent given the spec and the programs found a planted mismatch, and two real bugs the tests had missed.
+- Not tested yet: the `ui` lens, the board's detail files, building from drafts later than 0.3, and whether QSpec does better than plain prose.
