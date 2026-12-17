@@ -19,9 +19,7 @@ A notation for specifications read by AI agents. Read `QSPEC.md` before touching
 
 ## The ledger example
 
-- The spec is the authority. To change behaviour, change the spec first, then both programs, then the tests.
-- If the spec and a program disagree, ask which one is right unless it is obvious. Do not bend the spec to fit the code.
-- `accept` lines are the user's decision. Propose them; never add one without a yes.
+- Follow `WORKING.md`: the spec first, then both programs, then the tests, then assess.
 - The C and Rust programs must behave the same, except for accepted differences and wording the spec leaves open.
 
 Build and test everything from the project root:

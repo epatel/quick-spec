@@ -45,6 +45,7 @@ A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so
 | Path | Holds |
 |---|---|
 | `QSPEC.md` | The language |
+| `WORKING.md` | Rules for an agent, so that the specs stay true while the code changes. Copy them into your project |
 | `ext/` | Extra words for one field: `ui`, `api`, `cli` |
 | `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, and `program`, the base of the last two |
 | `examples/board/` | A team task board: spec, UI details and API details. No built version is kept here |
@@ -59,7 +60,7 @@ No tool is needed. Ask an AI agent, for example:
 
 To check a program against its spec later:
 
-> Read QSPEC.md, then examples/ledger/make.qspec and the files it uses. The spec is the authority. Report every place where the programs in c/ and rust/ differ from it. Change nothing.
+> Read QSPEC.md, then assess the make lines in examples/ledger/make.qspec.
 
 ## Try the ledger
 
@@ -79,8 +80,9 @@ A draft; the notation still changes.
 
 - Agents that saw only the QSpec files built the ledger in C and in Rust, from draft 0.3. The two programs behave the same in the tests.
 - An agent given the spec and the programs found a planted mismatch, and two real bugs the tests had missed.
+  In a second test, of `assess` in draft 0.6, another agent found all three planted faults while the programs' own tests passed. The wording has been made clearer since.
 - **QSpec has not been shown to beat plain prose.** One agent built the board's page from QSpec (draft 0.5), another from a prose brief with the same content.
   Of 29 checks fixed in advance, the prose page passed 29 and the QSpec page 28, with one partly met. The QSpec files were about 15% shorter,
   but the agent also had to read the language page. It was one agent on each side, and the author of both versions did the scoring.
 - That test found two gaps in the board spec: no way to set a due date, and an unclear card page. Both are fixed, but nothing has been built from the fixed spec.
-- Not tested yet: the board's API details, and whether QSpec helps when a spec changes and several outputs must follow.
+- Not tested yet: the board's API details, the rules in `WORKING.md`, and whether QSpec helps when a spec changes and several outputs must follow.

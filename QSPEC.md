@@ -1,4 +1,4 @@
-# QSpec, draft 0.5
+# QSpec, draft 0.6
 
 QSpec is a compact notation for telling an AI agent what to build.
 A **spec** says what exists, once. A **lens** says what each part of a spec becomes.
@@ -104,7 +104,6 @@ accept "closed output is not reported": Rust hides it before the program starts
 
 - `accept` covers exactly the difference it describes, nothing near it.
 - Only a person decides to accept. An agent may propose one, but never adds it by itself.
-- When checking a program against its spec, list accepted differences apart from faults. Report any that no longer occur.
 
 ## Lens
 
@@ -141,3 +140,17 @@ make ui from board.ui into board.html
 
 Apply lens `sql` to spec `board`, and everything it uses, and write the result.
 Naming a detail file brings in the spec it is about.
+
+## Assess
+
+To assess a `make` line is to check it instead of carrying it out: does what is at `into` still match the spec and the lens?
+
+- The spec is the authority. Go through it line by line, read the result, and run it where you can, on a copy.
+  A passing test is not proof. A test that expects something other than the spec is a difference too.
+- Look both ways: what the spec says and the result does not do, and what the result does that nothing in the spec asks for.
+  Conventional choices are not faults. A feature, limit or rule that a user would notice is.
+- For each difference give the spec line, the place in the result, what each one says, and how to see it.
+  Sort them: confirmed, suspected, and unclear, where the spec can be read in more than one way.
+- When several results come from the same spec, report a shared difference once, and report where they differ from each other.
+- List accepted differences apart, and any `accept` that no longer occurs.
+- Change nothing, and do not decide which side is right. If nothing is at `into`, say so.
