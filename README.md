@@ -84,5 +84,10 @@ A draft; the notation still changes.
 - **QSpec has not been shown to beat plain prose.** One agent built the board's page from QSpec (draft 0.5), another from a prose brief with the same content.
   Of 29 checks fixed in advance, the prose page passed 29 and the QSpec page 28, with one partly met. The QSpec files were about 15% shorter,
   but the agent also had to read the language page. It was one agent on each side, and the author of both versions did the scoring.
-- That test found two gaps in the board spec: no way to set a due date, and an unclear card page. Both are fixed, but nothing has been built from the fixed spec.
-- Not tested yet: the board's API details, the rules in `WORKING.md`, and whether QSpec helps when a spec changes and several outputs must follow.
+- **Nor has it been shown to stay up to date better than prose.** Four copies of the Rust ledger, two with a QSpec and two with a prose spec, got the same
+  five everyday requests, each in a fresh session, and none mentioned the spec. All 20 changes updated the spec, and no spec contradicted its program on a new feature.
+  Small gaps left by the changes: 2 with QSpec and 2 with prose; with the rules in `WORKING.md`, or the same rules written for prose, 0 and 1.
+  That is one run of each, on a small program, and every copy's `CLAUDE.md` pointed to the spec. A brief that nothing points to was not tested.
+- What can be recommended so far works with either notation: keep the spec in the repo, point to it from `CLAUDE.md`, change it with the code, and assess it.
+- The board page test found two gaps in the board spec: no way to set a due date, and an unclear card page. Both are fixed, but nothing has been built from the fixed spec.
+- Not tested yet: the board's API details, and the main idea, one spec with many lenses: whether QSpec helps when one change must reach several outputs.
