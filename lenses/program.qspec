@@ -1,0 +1,14 @@
+use ../ext/cli
+
+# Shared by every language. Not used on its own.
+lens program
+  ~ one small command line program, standard library only, no network
+  ~ readable first: short functions, names from the spec
+  ~ a few tests of its own, run with one command
+  thing    => type {name}
+  field    => member {name}
+  ->       => member {name}, never a copy of the target
+  rule     => checked in one place, used by both the do and the loading of the store
+  do       => function {name}, no input or output inside it
+  fail     => error value {name}; only the command layer turns it into text
+  command  => thin layer: read arguments, call the do, print

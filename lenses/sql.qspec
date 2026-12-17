@@ -1,0 +1,12 @@
+lens sql
+  ~ PostgreSQL, plain DDL, one file
+  thing         => table {many}, snake_case, id as primary key
+  field         => column {name}, not null unless optional
+  field: a | b  +> type text with a check constraint
+  is            => table of its own; id is also a foreign key to the parent table
+  has           => foreign key {of.one}_id on the part, on delete cascade
+  ->            => foreign key column {name}_id
+  -> *          => join table {of.one}_{many}
+  -> +          +> "at least one" is left to the application
+  rule          => check constraint if one row is enough, otherwise a comment
+  do            => skip

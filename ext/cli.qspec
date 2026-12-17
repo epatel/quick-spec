@@ -1,0 +1,10 @@
+# Words for command line programs
+ext cli
+  word program "name": the name of the program
+  word option "usage": something that can be given before any command, and what it means
+  word command "usage": <do or read>: what the user types, and what it runs; <x> is required, [x] is optional
+  word print "format": one line on standard output; "each" repeats it
+  word write <part or type> as "example": how a value looks, as input and as output
+  word store <thing> in <where>: where the data lives between runs
+  word line <thing> "format": how one thing is written in the store
+  word exit <n> "format" for <what>: the exit status, and the line on standard error

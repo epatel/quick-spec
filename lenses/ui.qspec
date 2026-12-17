@@ -1,0 +1,15 @@
+use ../ext/ui
+
+lens ui
+  ~ one self-contained HTML page with sample data in memory
+  ~ calm, dense, works with keyboard and on a phone
+  thing         => card-like block showing its fields
+  field         => label and value
+  field: a | b  => one column per choice, items grouped by it
+  is            => the parent's fields first, then its own
+  has           => list inside the owner
+  ->            => the target's name as a small tag
+  do            => button or direct action on its first argument; other arguments as inputs
+  fail          => message next to the control, input kept
+  rule          => prevent it in the control when possible
+  screen        => view with its own #address; the first one is the start page

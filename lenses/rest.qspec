@@ -1,0 +1,23 @@
+use ../ext/api
+
+lens rest
+  ~ OpenAPI 3.1, JSON, conventional status codes
+  ~ paths in lower case, :id is a path parameter
+  thing  => schema {name}; GET /{many} and GET /{many}/:id
+  field  => property {name}
+  is     => allOf the parent schema
+  has    => GET /{of.many}/:id/{name}; property {of.one}_id on the part
+  ->     => property {name}_id
+  -> *   => property {one}_ids, array
+  -> +   +> minItems 1
+  rule   => line in the schema description
+  do     => POST /{of.many}/:id/{name}; :id is the first argument, the others go in the body
+  argument        => property {name}
+  argument: thing => property {name}_id
+  fail   => 422 with { code, message }
+  login  => security scheme for the whole API; 401 without it
+  allow  => 403 for others, and a line in the description
+  filter => query parameter {name}
+  sort   => query parameter sort, a list of the allowed values
+  page   => query parameters limit and cursor; next_cursor in the response
+  limit  => 429 with Retry-After

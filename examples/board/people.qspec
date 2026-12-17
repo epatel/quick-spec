@@ -1,0 +1,7 @@
+# People, reusable in any app
+thing Person
+  name: text, max 100
+  email: text, unique
+
+thing Member is Person
+  role: admin | normal = normal

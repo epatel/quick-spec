@@ -1,0 +1,10 @@
+use board
+use board.ui
+use board.api
+use ../../lenses/sql
+use ../../lenses/rest
+use ../../lenses/ui
+
+make sql from board into schema.sql
+make rest from board.api into openapi.yaml
+make ui from board.ui into board.html

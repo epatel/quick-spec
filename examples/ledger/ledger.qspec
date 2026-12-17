@@ -1,0 +1,35 @@
+# Moving money between accounts
+balance, floor and amount are money, held as whole cents
+
+thing Ledger
+  has accounts: Account*
+  has transfers: Transfer*
+
+thing Account
+  name: text, unique, 1 to 20 characters from a-z 0-9 and -
+  balance: int, all transfers to it minus all transfers from it, whatever their date
+
+thing Limited is Account
+  floor: int, -100000000000 to 0
+  rule balance is never below floor
+
+thing Transfer
+  on: date, years 1900 to 2100
+  amount: int, 1 to 100000000000
+  note: text?, 1 to 60 characters, no line breaks
+  -> from: Account
+  -> to: Account
+  rule from is not to
+
+do open(ledger: Ledger, name)
+  fail exists "Account {name} already exists" if ledger has an account called name
+  create Account(name) in ledger
+
+do open_limited(ledger: Ledger, name, floor)
+  fail exists "Account {name} already exists" if ledger has an account called name
+  create Limited(name, floor) in ledger
+
+do transfer(ledger: Ledger, from, to, amount, on, note)
+  fail same_account "Cannot transfer to the same account" if from is to
+  fail too_low "Not enough money in {from.name}" if from is Limited and from.balance - amount < from.floor
+  create Transfer(from, to, amount, on, note) in ledger

@@ -1,0 +1,40 @@
+# The ledger as a command line program
+use ledger
+use ../../ext/cli
+
+program "ledger"
+
+option "--file <path>": where the ledger is stored, "ledger.txt" if not given
+
+command "open <name> [--floor <money>]": open, or open_limited when --floor is given
+command "transfer <from> <to> <amount> <date> [note]": transfer; the note is one argument
+command "balance <name>": print "{balance}"
+command "balance": print "{name} {balance}", each account, sorted by name
+  two columns: names padded to the longest name, balances right-aligned to the longest balance
+command "log <name>": print "{on} {other account} {change} {balance so far}", each transfer from or to the account
+  sorted by date, same date in the order created; single spaces; change is negative for money going out
+
+write money as "-12.50": always two decimals as output, also in the store
+  money is balance, floor, amount, change and balance so far
+  as input also without decimals, "12"; nothing else, so not "12.5", "+12" or "1,000"
+write date as "2026-02-28": a real calendar date
+
+store Ledger in --file
+  plain text, one line per account or transfer, mixed, in the order created
+  no file is an empty ledger; a command that only reads, or that fails, leaves the file as it was
+  ~ never leave a half-written file behind
+  line Account "account {name}"
+  line Limited "limited {name} {floor}"
+  line Transfer "transfer {on} {from.name} {to.name} {amount} {note}"
+    without a note the line ends after the amount; the note is kept exactly as given
+
+with transfer
+  first fail unknown_account "No account named {name}" if from or to does not exist, from before to
+  "balance <name>" and "log <name>" give the same fail
+
+exit 0 for success
+exit 1 "error {code}: {message}" for a fail
+exit 2 "usage: ..." for arguments that are missing, extra, malformed or break a constraint, checked before anything else
+exit 3 "error bad_file: line {n}" for the first stored line that is malformed or breaks a constraint or rule
+exit 4 "error io: {reason}" for a store that cannot be read or written, or output that cannot be written
+  ~ the reason in the system's own words

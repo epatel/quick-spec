@@ -1,0 +1,33 @@
+# What is special about the board app on screen
+use board
+use ../../ext/ui
+
+screen Boards shows Board*
+  show name
+  on click a board: go BoardPage
+
+screen BoardPage shows Board
+  show name, members, cards
+  group cards by state
+  empty cards "No cards yet", offer add_card
+  on drag a card to a column: move(card, state)
+  on click a card: go CardPage
+
+screen CardPage shows Card
+  sort comments by at
+  empty comments "No comments yet", offer comment
+
+with Card
+  show title, assignee, due
+  ~ overdue cards stand out
+
+with Card.state
+  label todo "To do"
+  label doing "In progress"
+  label done "Done"
+
+with Member
+  hide role, email
+
+with comment
+  fill author with me

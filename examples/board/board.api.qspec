@@ -1,0 +1,38 @@
+# What is special about the board app as an API
+use board
+use ../../ext/api
+
+version "1"
+login bearer token
+
+with Board
+  allow its members
+  sort by name
+
+with Card
+  allow members of its board
+  filter by state, assignee
+  sort by due, title
+  page 50
+
+with Comment
+  allow members of its card's board
+  sort by at
+  page 50
+
+with Person
+  hide email
+
+with add_card
+  allow members of board
+
+with assign
+  allow members of card.board
+
+with move
+  allow members of card.board
+
+with comment
+  allow members of card.board
+  fill author with me
+  limit 30 per minute

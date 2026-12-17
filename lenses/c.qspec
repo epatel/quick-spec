@@ -1,0 +1,10 @@
+use program
+
+lens c is program
+  ~ C11 and POSIX, a Makefile with the targets all, test and clean
+  ~ no warnings with -Wall -Wextra -Wpedantic; clean under the address and undefined behaviour sanitizers
+  thing    +> struct
+  is       => a kind tag in the parent struct, with the extra fields next to it
+  has      => growable array in the owner, freed with it
+  do       +> returns a value of one enum of errors, 0 is success
+  program  => executable {name} in the output folder, built by "make"

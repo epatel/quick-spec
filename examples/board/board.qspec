@@ -1,0 +1,36 @@
+# A small team task board
+use people
+
+thing Board
+  name: text, max 60
+  has cards: Card*
+  -> members: Member+
+
+thing Card
+  title: text, max 80
+  state: todo | doing | done = todo
+  due: date?
+  has comments: Comment*
+  -> assignee: Member?
+  rule state done needs assignee
+
+thing Comment
+  body: text
+  at: datetime = now
+  -> author: Member
+
+do add_card(board: Board, title)
+  create Card(title) in board
+
+do assign(card: Card, to: Member)
+  fail not_on_board "Not a member of this board" if to not in card.board.members
+  card.assignee = to
+  ~ let the new assignee know
+
+do move(card: Card, state)
+  fail no_assignee "Assign someone first" if state is done and card has no assignee
+  card.state = state
+
+do comment(card: Card, author: Member, body)
+  fail empty "Write something first" if body is blank
+  create Comment(author, body) in card

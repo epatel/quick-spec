@@ -1,0 +1,10 @@
+use program
+
+lens rust is program
+  ~ stable Rust, 2021 edition, no crates, no unsafe
+  ~ no warnings
+  thing    +> struct
+  is       => an enum in the parent struct, with the extra fields in its variant
+  has      => Vec in the owner
+  do       +> method on its first argument's type, returns Result
+  program  => cargo package {name}, built by "cargo build --release"

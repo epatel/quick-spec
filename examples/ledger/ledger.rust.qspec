@@ -1,0 +1,4 @@
+# What is special about the ledger in Rust
+use ledger.cli
+
+accept "when standard output is closed before the start, lost output is not reported and the exit status is 0": Rust replaces a closed output with /dev/null before the program runs, and detecting that needs unsafe code

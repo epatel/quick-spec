@@ -1,0 +1,11 @@
+# Words for APIs, not tied to REST
+ext api
+  word version "text": the version of the whole API
+  word login <how>: how a caller proves who they are; "none" for an open API
+  word allow <who>: only they may read this thing or run this do; "me" is the caller
+  word filter by <fields>: a list can be narrowed by these
+  word sort by <fields>: a list can be ordered by these; the first is the default, add "desc" to reverse it
+  word page <n>: a list returns at most n at a time, with a way to get the next ones
+  word hide <parts>: never returned
+  word limit <n> per <period>: the most calls one caller may make
+  word fill <argument> with <value>: set by the server, not sent by the caller; "me" is the caller

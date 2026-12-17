@@ -1,0 +1,82 @@
+import subprocess,sys,os,tempfile,random
+bins=dict(a.split("=") for a in sys.argv[1:])
+def run(b,f,*a):
+    p=subprocess.run([b,"--file",f,*a],capture_output=True,timeout=10)
+    return p.returncode,p.stdout.decode(),p.stderr.decode()
+def suite(b):
+    n=bad=0
+    d=tempfile.mkdtemp(); f=d+"/l.txt"
+    def t(args,code,out=None,err=None):
+        nonlocal n,bad; n+=1
+        before=open(f,"rb").read() if os.path.exists(f) else None
+        r=run(b,f,*args)
+        ok=r[0]==code and (out is None or r[1]==out) and (err is None or r[2].strip()==err)
+        if code==2: ok=ok and r[2].startswith("usage:")
+        if code: ok=ok and r[1]=="" and (open(f,"rb").read() if os.path.exists(f) else None)==before
+        if not ok: bad+=1; print("  FAIL",args,"want",code,repr(out),err,"got",r)
+    t(["balance"],0,""); n+=1
+    if os.path.exists(f): bad+=1; print("  FAIL read created file")
+    t(["open","cash"],0,""); t(["open","bank","--floor","-100"],0,""); t(["open","zero","--floor","0"],0,"")
+    t(["open","cash"],1,err="error exists: Account cash already exists")
+    for x in ["","Cash","a b","x"*21,"å"]: t(["open",x],2)
+    t(["open","x"*20],0)
+    for x in ["1","-1000000000.01","12.5","+0","--5",""]: t(["open","q","--floor",x],2)
+    t(["open","q","--floor"],2); t(["open"],2); t([],2); t(["nope"],2); t(["balance","a","b"],2)
+    t(["transfer","bank","cash","100","2026-02-28","first note"],0,"")
+    t(["transfer","bank","cash","0.01","2026-02-28"],1,err="error too_low: Not enough money in bank")
+    t(["transfer","cash","bank","12.50","2026-01-05"],0)
+    t(["transfer","bank","cash","12.50","2024-02-29","  spaced  å "],0)
+    t(["transfer","cash","cash","1","2026-01-01"],1,err="error same_account: Cannot transfer to the same account")
+    t(["transfer","no1","no2","1","2026-01-01"],1,err="error unknown_account: No account named no1")
+    t(["transfer","cash","no2","1","2026-01-01"],1,err="error unknown_account: No account named no2")
+    t(["transfer","nope","nope","1","2026-01-01"],1,err="error unknown_account: No account named nope")
+    t(["transfer","no1","no2","1.5","2026-01-01"],2)
+    for x in ["0","0.00","-1","1.234","1,000","1.","",".50"," 1","1000000000.01","99999999999999999999999"]: t(["transfer","cash","bank",x,"2026-01-01"],2)
+    for x in ["2025-02-29","1900-02-29","2100-02-29","2026-04-31","2026-13-01","2026-00-10","2026-01-00","1899-12-31","2101-01-01","2026-1-1","20260101","2026-01-01x"]: t(["transfer","cash","bank","1",x],2)
+    t(["transfer","cash","bank","1","2000-02-29","å"*60],0)
+    t(["transfer","cash","bank","1","2026-01-01","å"*61],2); t(["transfer","cash","bank","1","2026-01-01","a\nb"],2); t(["transfer","cash","bank","1","2026-01-01",""],2)
+    t(["transfer","cash","bank","1","2026-01-01","a","b"],2)
+    t(["balance","cash"],0,"99.00\n"); t(["balance","bank"],0,"-99.00\n"); t(["balance","none"],1,err="error unknown_account: No account named none")
+    w=20
+    t(["balance"],0,"".join(f"{a:<20} {v:>6}\n" for a,v in [("bank","-99.00"),("cash","99.00"),("x"*20,"0.00"),("zero","0.00")]))
+    t(["log","cash"],0,"2000-02-29 bank -1.00 -1.00\n2024-02-29 bank 12.50 11.50\n2026-01-05 bank -12.50 -1.00\n2026-02-28 bank 100.00 99.00\n")
+    t(["log","zero"],0,""); t(["log","none"],1); t(["log"],2)
+    n+=1
+    want="account cash\nlimited bank -100.00\nlimited zero 0.00\naccount "+"x"*20+"\ntransfer 2026-02-28 bank cash 100.00 first note\ntransfer 2026-01-05 cash bank 12.50\ntransfer 2024-02-29 bank cash 12.50   spaced  å \ntransfer 2000-02-29 cash bank 1.00 "+"å"*60+"\n"
+    got=open(f,encoding="utf8").read()
+    if got!=want: bad+=1; print("  FAIL file",repr(got))
+    for c,l in [("account a\naccount a\n",2),("bogus\n",1),("account a\naccount b\ntransfer 2026-01-01 a a 1.00\n",3),("limited a -1.00\naccount b\ntransfer 2026-01-01 a b 1.01\n",3),("account a\ntransfer 2026-01-01 a z 1.00\n",2),("account a\naccount b\ntransfer 2026-02-30 a b 1.00\n",3),("account A\n",1),("account a\naccount b\ntransfer 2026-01-01 a b 0.00\n",3),("limited a 5.00\n",1),("account a\n\naccount b\n",2)]:
+        open(f,"w").write(c)
+        for cmd in (["balance"],["open","new"]): t(cmd,3,err=f"error bad_file: line {l}")
+    for path,cmd in [(d,["balance"]),(d+"/missing/l.txt",["open","a"])]:
+        n+=1; r=run(b,path,*cmd)
+        if r[0]!=4 or r[1] or not r[2].startswith("error io: "): bad+=1; print("  FAIL io",path,cmd,r)
+    open(f,"w").write("account a\n")
+    rd,broken=os.pipe(); os.close(rd)
+    for what,out in [("broken pipe",broken),("read-only output",os.open(os.devnull,os.O_RDONLY))]:
+        n+=1; p=subprocess.run([b,"--file",f,"balance"],stdout=out,stderr=subprocess.PIPE); os.close(out)
+        if p.returncode!=4 or not p.stderr.startswith(b"error io: "): bad+=1; print("  FAIL",what,p)
+    left=[x for x in os.listdir(d) if x!="l.txt"]; n+=1
+    if left: bad+=1; print("  FAIL leftovers",left)
+    n+=1
+    r=subprocess.run([b,"open","dflt"],cwd=d,capture_output=True)
+    if r.returncode or not os.path.exists(d+"/ledger.txt"): bad+=1; print("  FAIL default file",r)
+    return n,bad
+for k,b in bins.items():
+    n,bad=suite(b); print(f"{k}: {n-bad}/{n} passed")
+if len(bins)==2:
+    (ka,a),(kb,b)=bins.items(); diffs=steps=0; rnd=random.Random(7)
+    for rnd_i in range(40):
+        d=tempfile.mkdtemp(); fa,fb=d+"/a",d+"/b"
+        for i in range(40):
+            nm=lambda: rnd.choice(["a","b","c","dd","long-name","E"])
+            mo=lambda: rnd.choice(["1","12.50","0","300","-5","7.1","999999999.99","1000000000","0.01"])
+            dt=f"{rnd.choice([1900,2000,2024,2026,2100])}-{rnd.randint(1,13):02}-{rnd.randint(1,31):02}"
+            c=rnd.choice([["open",nm()],["open",nm(),"--floor",rnd.choice(["-50","0","-300.00","3"])],["transfer",nm(),nm(),mo(),dt]+rnd.choice([[],["x"],[" y  z "],[""]]),["transfer",nm(),nm(),mo(),dt],["balance"],["balance",nm()],["log",nm()]])
+            ra,rb=run(a,fa,*c),run(b,fb,*c)
+            if ra[0]==2 and rb[0]==2: ra=rb=(2,)
+            rd=lambda p: open(p,"rb").read() if os.path.exists(p) else None
+            steps+=1
+            if ra!=rb or rd(fa)!=rd(fb): diffs+=1; print("  DIFF",c,ra,rb); break
+            fa,fb=fb,fa  # each program continues on the other's file
+    print(f"differential: {steps} random commands, {diffs} differences")
