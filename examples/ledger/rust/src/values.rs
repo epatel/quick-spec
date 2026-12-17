@@ -32,7 +32,7 @@ pub fn parse_name(text: &str) -> Option<&str> {
 
 pub fn parse_note(text: &str) -> Option<&str> {
     let length = text.chars().count();
-    ((1..=60).contains(&length) && !text.contains(['\n', '\r'])).then_some(text)
+    ((1..=60).contains(&length) && !text.contains(['\n', '\r', '\0'])).then_some(text)
 }
 
 pub fn parse_floor(text: &str) -> Option<Cents> {

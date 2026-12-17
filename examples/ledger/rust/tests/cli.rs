@@ -134,3 +134,18 @@ fn output_that_cannot_be_written() {
         assert!(output.stderr.starts_with(b"error io: "));
     }
 }
+
+#[test]
+fn a_locked_file_is_not_replaced() {
+    let desk = Desk::new("locked");
+    desk.ok(&["open", "a"]);
+    let mut permissions = fs::metadata(desk.file()).unwrap().permissions();
+    permissions.set_readonly(true);
+    fs::set_permissions(desk.file(), permissions).unwrap();
+
+    let (status, stdout, stderr) = desk.ledger(&["open", "b"]);
+    assert_eq!((status, stdout.as_str()), (4, ""));
+    assert!(stderr.starts_with("error io: "), "{stderr}");
+    assert_eq!(desk.ok(&["balance"]), "a 0.00\n");
+    assert_eq!(fs::read_dir(&desk.0).unwrap().count(), 1, "no temporary file is left");
+}

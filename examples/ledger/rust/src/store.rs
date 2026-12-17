@@ -27,6 +27,11 @@ pub fn load(path: &Path) -> Result<Ledger, LoadError> {
 /// or a crash never meets a half-written ledger.
 pub fn save(ledger: &Ledger, path: &Path) -> io::Result<()> {
     let target = fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf()); // keep a symlink
+    // Replacing a file needs only a writable folder, so ask about the file itself.
+    match OpenOptions::new().write(true).open(&target) {
+        Err(error) if error.kind() != io::ErrorKind::NotFound => return Err(error),
+        _ => {}
+    }
     let mut name = OsString::from(target.file_name().unwrap_or_default());
     name.push(format!(".{}.tmp", std::process::id()));
     let temporary = target.with_file_name(name);
@@ -119,6 +124,7 @@ mod tests {
                     account bob\ntransfer 2026-01-01 alice bob 15.00  two  spaces \n";
         assert_eq!(write_ledger(&read_ledger(text.as_bytes()).unwrap()), text);
         assert_eq!(write_ledger(&read_ledger(b"").unwrap()), "");
+        assert_eq!(write_ledger(&read_ledger(b"limited a -5\n").unwrap()), "limited a -5.00\n");
     }
 
     #[test]
@@ -129,7 +135,7 @@ mod tests {
             "limited c -1.00 ", "Account c", "transfer 2026-01-01 a b", "transfer 2026-01-01 a b 1.00 ",
             "transfer 2026-01-01 a c 1.00", "transfer 2026-01-01 a a 1.00", "transfer 2026-01-01 b a 1.01",
             "transfer 2026-02-30 a b 1.00", "transfer 2026-01-01  a b 1.00", "transfer 2026-01-01 a b 0.00",
-            "transfer 2026-01-01 a b 1.00\r",
+            "transfer 2026-01-01 a b 1.00\r", "transfer 2026-01-01 a b 1.00 x\0y",
         ] {
             let text = format!("{start}{line}\nnonsense\n");
             assert_eq!(read_ledger(text.as_bytes()).err(), Some(3), "{line:?}");

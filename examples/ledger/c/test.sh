@@ -166,8 +166,21 @@ bad_line 3 'account a\naccount b\ntransfer 2026-02-30 a b 1.00\n'
 bad_line 3 'account a\naccount b\ntransfer 2026-01-01 a b\n'
 bad_line 3 'account a\naccount b\ntransfer 2026-01-01 a b 1.00 \377\n'
 bad_line 3 'limited a 0.00\naccount b\ntransfer 2026-01-01 a b 1.00\ntransfer 2026-01-01 b a 1.00\n'
+bad_line 3 'account a\naccount b\ntransfer 2026-01-01 a b 1.00 x\000y\n'
+
+# Stored money without decimals is read, and written back with two
+printf 'limited a -5\n' >whole
+check 0 "0.00" --file whole balance a
+check 0 "" --file whole open b
+stored whole "limited a -5.00
+account b"
 
 # Files the system refuses
+printf 'account a\n' >locked
+chmod 444 locked
+check 4 "error io: cannot write the ledger: Permission denied" --file locked open b
+check 0 "a 0.00" --file locked balance
+stored locked "account a"
 check 4 "error io: cannot read the ledger: Is a directory" --file . balance
 check 4 "error io: cannot write the ledger: No such file or directory" --file no/such open a
 

@@ -176,8 +176,10 @@ bool save(const Ledger *ledger, const char *path)
     strcpy(temporary, target);
     strcat(temporary, suffix);
 
+    /* Replacing a file needs only a writable folder, so ask about the file itself. */
+    bool allowed = access(target, W_OK) == 0 || errno == ENOENT;
     bool saved = false;
-    int descriptor = mkstemp(temporary);
+    int descriptor = allowed ? mkstemp(temporary) : -1;
     if (descriptor >= 0) {
         saved = write_file(descriptor, ledger, mode_for(target)) &&
                 rename(temporary, target) == 0;

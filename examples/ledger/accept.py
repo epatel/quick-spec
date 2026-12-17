@@ -48,6 +48,11 @@ def suite(b):
     for c,l in [("account a\naccount a\n",2),("bogus\n",1),("account a\naccount b\ntransfer 2026-01-01 a a 1.00\n",3),("limited a -1.00\naccount b\ntransfer 2026-01-01 a b 1.01\n",3),("account a\ntransfer 2026-01-01 a z 1.00\n",2),("account a\naccount b\ntransfer 2026-02-30 a b 1.00\n",3),("account A\n",1),("account a\naccount b\ntransfer 2026-01-01 a b 0.00\n",3),("limited a 5.00\n",1),("account a\n\naccount b\n",2)]:
         open(f,"w").write(c)
         for cmd in (["balance"],["open","new"]): t(cmd,3,err=f"error bad_file: line {l}")
+    open(f,"wb").write(b"account a\naccount b\ntransfer 2026-01-01 a b 1.00 x\0y\n"); t(["balance"],3,err="error bad_file: line 3")
+    open(f,"w").write("limited a -5\naccount b\ntransfer 2026-01-01 a b 5\n"); t(["balance","a"],0,"-5.00\n"); t(["open","c"],0)
+    n+=1
+    if open(f).read()!="limited a -5.00\naccount b\ntransfer 2026-01-01 a b 5.00\naccount c\n": bad+=1; print("  FAIL whole money",open(f).read())
+    os.chmod(f,0o444); t(["open","d"],4); t(["balance","a"],0,"-5.00\n"); os.chmod(f,0o644)
     for path,cmd in [(d,["balance"]),(d+"/missing/l.txt",["open","a"])]:
         n+=1; r=run(b,path,*cmd)
         if r[0]!=4 or r[1] or not r[2].startswith("error io: "): bad+=1; print("  FAIL io",path,cmd,r)
