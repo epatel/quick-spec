@@ -49,10 +49,11 @@ A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so
 | `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, and `program`, the base of the last two |
 | `examples/board/` | A team task board: spec, UI details and API details. Nothing built yet |
 | `examples/ledger/` | A money ledger for the command line, built in C and in Rust from the same spec |
+| `utils/` | Colours for `.qspec` files in VS Code and in Finder's Quick Look |
 
 ## Use it
 
-There is no tool to install. Ask an AI agent, for example:
+No tool is needed. Ask an AI agent, for example:
 
 > Read QSPEC.md, then examples/board/make.qspec and the files it uses. Carry out the line `make ui from board.ui into board.html`.
 

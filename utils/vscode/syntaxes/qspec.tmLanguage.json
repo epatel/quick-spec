@@ -1,0 +1,462 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "QSpec",
+  "scopeName": "source.qspec",
+  "comment": "Also read by utils/quicklook, which knows only: match, name, captures, patterns, include. No begin/end.",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#undecided"
+    },
+    {
+      "include": "#intent"
+    },
+    {
+      "include": "#lens-line"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#step"
+    },
+    {
+      "include": "#link"
+    },
+    {
+      "include": "#field"
+    },
+    {
+      "include": "#extension-word"
+    },
+    {
+      "include": "#inline"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.qspec",
+      "match": "(?<!\\S)#(?:\\s.*)?$"
+    },
+    "undecided": {
+      "name": "markup.bold.undecided.qspec",
+      "match": "^\\s*(\\?\\?)(?=\\s)(?:(?!\\s#(?:\\s|$)).)*",
+      "captures": {
+        "1": {
+          "name": "keyword.control.qspec"
+        }
+      }
+    },
+    "intent": {
+      "name": "markup.italic.intent.qspec",
+      "match": "^\\s*(~)(?=\\s)(?:(?!\\s#(?:\\s|$)).)*",
+      "captures": {
+        "1": {
+          "name": "keyword.operator.qspec"
+        }
+      }
+    },
+    "lens-line": {
+      "match": "^\\s+([^\\s#\"~][^#\"~]*?)\\s+(=>|\\+>)(?:\\s+(skip)(?=\\s*$))?",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "include": "#selector"
+            }
+          ]
+        },
+        "2": {
+          "name": "keyword.operator.qspec"
+        },
+        "3": {
+          "name": "constant.language.qspec"
+        }
+      }
+    },
+    "selector": {
+      "patterns": [
+        {
+          "name": "keyword.operator.qspec",
+          "match": "->"
+        },
+        {
+          "name": "keyword.control.qspec",
+          "match": "\\b(?:thing|field|is|has|rule|do|argument|fail)\\b(?!\\.)"
+        },
+        {
+          "name": "support.type.qspec",
+          "match": "(?<=: )(?:text|int|decimal|bool|datetime|date)\\b"
+        },
+        {
+          "match": "\\b([A-Z]\\w*)(?:\\.(\\w+))?",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.qspec"
+            },
+            "2": {
+              "name": "variable.other.member.qspec"
+            }
+          }
+        },
+        {
+          "name": "keyword.operator.qspec",
+          "match": "\\||(?<=\\s)[?*+](?!\\S)"
+        },
+        {
+          "match": "^\\s+([a-z]\\w*)",
+          "captures": {
+            "1": {
+              "name": "support.function.qspec"
+            }
+          }
+        }
+      ]
+    },
+    "declaration": {
+      "patterns": [
+        {
+          "match": "^(use)\\s+(\\S+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            },
+            "2": {
+              "name": "string.unquoted.path.qspec"
+            }
+          }
+        },
+        {
+          "match": "^(make)\\s+(\\S+)\\s+(from)\\s+(\\S+)\\s+(into)\\s+(\\S+)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            },
+            "2": {
+              "name": "entity.name.function.qspec"
+            },
+            "3": {
+              "name": "keyword.control.qspec"
+            },
+            "4": {
+              "name": "entity.name.type.qspec"
+            },
+            "5": {
+              "name": "keyword.control.qspec"
+            },
+            "6": {
+              "name": "string.unquoted.path.qspec"
+            }
+          }
+        },
+        {
+          "match": "^(thing)\\s+([A-Za-z_][\\w-]*)(?:\\s+(is)\\s+([A-Za-z_][\\w-]*))?",
+          "captures": {
+            "1": {
+              "name": "storage.type.qspec"
+            },
+            "2": {
+              "name": "entity.name.type.qspec"
+            },
+            "3": {
+              "name": "keyword.control.qspec"
+            },
+            "4": {
+              "name": "entity.other.inherited-class.qspec"
+            }
+          }
+        },
+        {
+          "match": "^(lens|ext)\\s+([A-Za-z_][\\w-]*)(?:\\s+(is)\\s+([A-Za-z_][\\w-]*))?",
+          "captures": {
+            "1": {
+              "name": "storage.type.qspec"
+            },
+            "2": {
+              "name": "entity.name.type.qspec"
+            },
+            "3": {
+              "name": "keyword.control.qspec"
+            },
+            "4": {
+              "name": "entity.other.inherited-class.qspec"
+            }
+          }
+        },
+        {
+          "match": "^(do)\\s+([A-Za-z_][\\w-]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.qspec"
+            },
+            "2": {
+              "name": "entity.name.function.qspec"
+            }
+          }
+        },
+        {
+          "match": "^(with)\\s+([A-Za-z_][\\w.]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            },
+            "2": {
+              "name": "entity.name.type.qspec"
+            }
+          }
+        },
+        {
+          "match": "^(accept)(?=\\s)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            }
+          }
+        },
+        {
+          "match": "^\\s+(word)\\s+(\\w+)",
+          "captures": {
+            "1": {
+              "name": "storage.type.qspec"
+            },
+            "2": {
+              "name": "entity.name.function.qspec"
+            }
+          }
+        },
+        {
+          "match": "^(screen)\\s+([A-Za-z_][\\w-]*)\\s+(shows)\\s+([A-Z]\\w*)([?*+])?",
+          "captures": {
+            "1": {
+              "name": "support.function.qspec"
+            },
+            "2": {
+              "name": "entity.name.type.qspec"
+            },
+            "3": {
+              "name": "support.function.qspec"
+            },
+            "4": {
+              "name": "entity.name.type.qspec"
+            },
+            "5": {
+              "name": "keyword.operator.qspec"
+            }
+          }
+        }
+      ]
+    },
+    "step": {
+      "patterns": [
+        {
+          "match": "^\\s+(?:(first)\\s+)?(fail)\\s+(\\w+)(?:\\s+(\"[^\"]*\")(?:\\s+(if)\\b)?)?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            },
+            "2": {
+              "name": "keyword.control.qspec"
+            },
+            "3": {
+              "name": "constant.other.code.qspec"
+            },
+            "4": {
+              "name": "string.quoted.double.qspec",
+              "patterns": [
+                {
+                  "include": "#placeholder"
+                }
+              ]
+            },
+            "5": {
+              "name": "keyword.control.qspec"
+            }
+          }
+        },
+        {
+          "match": "^\\s+(rule)(?=\\s)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            }
+          }
+        },
+        {
+          "match": "^\\s+(create)\\s+([A-Z]\\w*)(?:\\([^)]*\\))?(?:\\s+(in)\\s+([\\w.]+))?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            },
+            "2": {
+              "name": "entity.name.type.qspec"
+            },
+            "3": {
+              "name": "keyword.control.qspec"
+            }
+          }
+        }
+      ]
+    },
+    "link": {
+      "patterns": [
+        {
+          "match": "^\\s+(has|->)\\s+(\\w+)(:)\\s+([A-Z]\\w*)([?*+])?",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            },
+            "2": {
+              "name": "variable.other.member.qspec"
+            },
+            "3": {
+              "name": "punctuation.separator.qspec"
+            },
+            "4": {
+              "name": "entity.name.type.qspec"
+            },
+            "5": {
+              "name": "keyword.operator.qspec"
+            }
+          }
+        }
+      ]
+    },
+    "field": {
+      "patterns": [
+        {
+          "match": "^\\s+(\\w+)(:)\\s+([\\w-]+(?:\\s*\\|\\s*[\\w-]+)+)",
+          "captures": {
+            "1": {
+              "name": "variable.other.member.qspec"
+            },
+            "2": {
+              "name": "punctuation.separator.qspec"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#choice"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "^\\s+(\\w+)(:)\\s+(?:(text|int|decimal|bool|datetime|date)\\b|([A-Z]\\w*))([?*+])?",
+          "captures": {
+            "1": {
+              "name": "variable.other.member.qspec"
+            },
+            "2": {
+              "name": "punctuation.separator.qspec"
+            },
+            "3": {
+              "name": "support.type.qspec"
+            },
+            "4": {
+              "name": "entity.name.type.qspec"
+            },
+            "5": {
+              "name": "keyword.operator.qspec"
+            }
+          }
+        },
+        {
+          "match": "\\b([a-z_]\\w*)(:)\\s+([A-Z]\\w*)([?*+])?(?=\\s*[,)])",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.qspec"
+            },
+            "2": {
+              "name": "punctuation.separator.qspec"
+            },
+            "3": {
+              "name": "entity.name.type.qspec"
+            },
+            "4": {
+              "name": "keyword.operator.qspec"
+            }
+          }
+        },
+        {
+          "name": "storage.modifier.qspec",
+          "match": "(?<=, )(?:unique\\b|max(?= \\d))"
+        }
+      ]
+    },
+    "choice": {
+      "patterns": [
+        {
+          "name": "keyword.operator.qspec",
+          "match": "\\|"
+        },
+        {
+          "name": "constant.other.choice.qspec",
+          "match": "[\\w-]+"
+        }
+      ]
+    },
+    "extension-word": {
+      "patterns": [
+        {
+          "match": "^([a-z]\\w*)(?=\\s+\\S)",
+          "captures": {
+            "1": {
+              "name": "support.function.qspec"
+            }
+          }
+        },
+        {
+          "match": "^\\s+(screen|show|hide|group|sort|label|empty|on|go|confirm|fill|version|login|allow|filter|page|limit|program|option|command|print|write|store|line|exit)(?=\\s+\\S)",
+          "captures": {
+            "1": {
+              "name": "support.function.qspec"
+            }
+          }
+        }
+      ]
+    },
+    "inline": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.qspec",
+          "match": "\"[^\"]*\"",
+          "captures": {
+            "0": {
+              "patterns": [
+                {
+                  "include": "#placeholder"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "include": "#placeholder"
+        },
+        {
+          "name": "keyword.operator.qspec",
+          "match": "(?<!\\S)(?:=|\\||[+-]|[<>]=?)(?=\\s+\\S)"
+        },
+        {
+          "name": "constant.numeric.qspec",
+          "match": "(?<![\\w.-])-?\\d+(?:\\.\\d+)?(?![\\w-]|\\.\\d)"
+        }
+      ]
+    },
+    "placeholder": {
+      "patterns": [
+        {
+          "name": "variable.parameter.placeholder.qspec",
+          "match": "\\{[^{}]*\\}"
+        },
+        {
+          "name": "variable.parameter.placeholder.qspec",
+          "match": "<[A-Za-z][^<>]*>"
+        }
+      ]
+    }
+  }
+}

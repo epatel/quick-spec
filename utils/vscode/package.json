@@ -1,0 +1,56 @@
+{
+  "name": "qspec",
+  "displayName": "QSpec",
+  "description": "Syntax highlighting for QSpec, a compact notation for telling AI agents what to build",
+  "version": "0.1.0",
+  "publisher": "local",
+  "private": true,
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "files": [
+    "syntaxes",
+    "language-configuration.json",
+    "README.md"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "qspec",
+        "aliases": [
+          "QSpec"
+        ],
+        "extensions": [
+          ".qspec"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "qspec",
+        "scopeName": "source.qspec",
+        "path": "./syntaxes/qspec.tmLanguage.json"
+      },
+      {
+        "scopeName": "markdown.qspec.codeblock",
+        "path": "./syntaxes/markdown-qspec.tmLanguage.json",
+        "injectTo": [
+          "text.html.markdown"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.qspec": "qspec"
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[qspec]": {
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ A notation for specifications read by AI agents. Read `QSPEC.md` before touching
 
 - Keep the core small. Try an extension or a detail file before adding to `QSPEC.md`.
 - Bump the draft number in the title of `QSPEC.md` with every change to its meaning.
-- Then bring `ext/`, `lenses/` and `examples/` in line, and the status in `README.md`.
+- Then bring `ext/`, `lenses/` and `examples/` in line, the status in `README.md`, and the grammar in `utils/` (see `utils/README.md`).
 - A requirement never goes in a `#` comment. Write it as a plain line.
 - The best test is a fresh agent that gets only the QSpec files, builds something, and reports what it had to guess.
   Do not tell it what you expect or what changed. Say clearly what has been tested this way and what has not.
