@@ -29,6 +29,9 @@ with add_card
 with assign
   allow members of card.board
 
+with set_due
+  allow members of card.board
+
 with move
   allow members of card.board
 

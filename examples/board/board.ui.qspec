@@ -14,6 +14,7 @@ screen BoardPage shows Board
   on click a card: go CardPage
 
 screen CardPage shows Card
+  show title, assignee, due, state, comments
   sort comments by at
   empty comments "No comments yet", offer comment
 

@@ -27,6 +27,10 @@ do assign(card: Card, to: Member)
   card.assignee = to
   ~ let the new assignee know
 
+do set_due(card: Card, due)
+  card.due = due
+  no date given clears it
+
 do move(card: Card, state)
   fail no_assignee "Assign someone first" if state is done and card has no assignee
   card.state = state
