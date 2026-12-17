@@ -4,7 +4,7 @@ Colours for `.qspec` files. Both tools read the same rules: `vscode/syntaxes/qsp
 
 | Path | Holds | Install |
 |---|---|---|
-| `vscode/` | Extension for VS Code. Also colours code blocks marked `qspec` in Markdown | `vscode/install.sh` |
+| `vscode/` | Extension for VS Code and Cursor. Also colours code blocks marked `qspec` in Markdown | `vscode/install.sh` |
 | `quicklook/` | Preview in Finder: select a `.qspec` file and press Space. macOS 12 or newer | `quicklook/build.sh install` |
 | `test/` | Checks that both tools colour every `.qspec` file in the project the same way | |
 
