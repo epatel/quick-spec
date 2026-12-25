@@ -116,7 +116,10 @@ A draft; the notation still changes.
   But the `ui` lens turned every list of things with a choice field into columns, also where a plain sorted list was wanted.
 - Draft 0.9 settles that, and other points those agents had to guess: columns come only from `group`, what a `do` answers, what `allow` does to a list, and who "me" is.
   One agent that saw only the QSpec files built the lending app from it, once. It guessed none of these again, except whether the notes of a loan you may not read are refused or left out.
-  That is now settled too, as refused. The board, which does use `group`, was then built once in the same way, as SQL, API and page, and met its checks. Nothing has tested `= nothing`.
+  That is now settled too, as refused. The board, which does use `group`, was then built once in the same way, as SQL, API and page, and met its checks.
+- **`= nothing` was read as meant.** One agent built a small desk app that uses it, as a Python program and an API description, and met all 10 checks written beforehand. It cleared optional fields and links,
+  undid everything when a rule forbade it, and reported a line that tried to clear a required field. Writing that spec showed that `QSPEC.md` checked rules after each step,
+  so taking a desk would have failed halfway. The agent checked them at the end anyway. Draft 0.10 says so, and has not been given to a fresh agent.
 - **A new language took one short lens.** An agent that saw only the QSpec files built the ledger in Python from `lenses/python`, for $1.00. It passed all 101 acceptance checks at once
   and matched the C and Rust programs on 1,600 random commands. Reading the code and trying odd input then showed a crash on numbers with thousands of digits, and
   that the spec did not say text must be UTF-8. Both are fixed, and `accept.py` now checks them.

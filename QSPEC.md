@@ -1,4 +1,4 @@
-# QSpec, draft 0.9
+# QSpec, draft 0.10
 
 QSpec is a compact notation for telling an AI agent what to build.
 A **spec** says what exists, once. A **lens** says what each part of a spec becomes.
@@ -16,7 +16,7 @@ thing Card is Item              # is-a: gets all fields, links and rules of Item
   due: date?                    # optional
   has comments: Comment*        # has-a: owned, deleted together with its Card
   -> assignee: Member?          # refers to: both sides live on their own
-  rule state done needs assignee        # must always hold
+  rule state done needs assignee        # must hold before and after every do
 
 do add_card(board: Board, title)        # something that can happen
   create Card(title) in board
@@ -51,7 +51,8 @@ So does any delete that would break a `rule` or leave a `+` link empty.
 - `delete card` deletes it, with what it owns. The links above say what happens to the rest.
 - An argument without a type takes it, with its constraints, from the field or link of the same name on the thing the `do` creates or changes.
 - A value that breaks a constraint is refused before the `do` starts.
-- A step that would break a `rule` stops the `do`. Add a `fail` to give it a code and message.
+- Rules are checked after the last step, not between steps. If one is broken then, the `do` stops and nothing has changed.
+  Add a `fail` to give it a code and message.
 
 Constraints, rules and conditions are short plain English. A spec is named by its file, a lens by its `lens` line.
 
