@@ -65,6 +65,6 @@ Tell the user, briefly:
 - the spec, with every `??` as a question
 - what they can say next:
   - "Carry out the make lines in spec/make.qspec, and list what you had to guess." for something new
-  - "Assess the make lines in spec/make.qspec." for existing code
+  - "Assess the make lines in spec/make.qspec." for existing code, and after an update that changed a lens
 
 Wait for the user before you carry out a `make` line.

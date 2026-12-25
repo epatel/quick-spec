@@ -46,8 +46,14 @@ h3 { margin: 1.6rem 0 0; font-size: 1.05rem; }
 <h2>Add it to your project</h2>
 <p>Open your AI agent in the project and paste this:</p>
 <pre class="prompt" id="prompt">Read https://epatel.github.io/quick-spec/setup.md in full (curl -fsSL prints it as it is) and follow it to set up QSpec in this project.</pre>
-<p><button type="button" id="copy">Copy</button></p>
-<p>The agent adds two folders, <code>qspec/</code> and <code>spec/</code>, and a short note in <code>CLAUDE.md</code> or <code>AGENTS.md</code>. It drafts a first spec with you, then waits. It installs nothing. Run it again later to get a newer draft.</p>
+<p><button type="button" id="copy" data-copy="prompt">Copy</button></p>
+<p>The agent adds two folders, <code>qspec/</code> and <code>spec/</code>, and a short note in <code>CLAUDE.md</code> or <code>AGENTS.md</code>. It drafts a first spec with you, then waits. It installs nothing.</p>
+
+<h2>Update it</h2>
+<p>QSpec still changes. To get the newest language and lenses, paste this in a project that already has it:</p>
+<pre class="prompt" id="update">Update QSpec in this project: read https://epatel.github.io/quick-spec/setup.md in full (curl -fsSL prints it as it is) and follow it. Show me what changed before you copy anything.</pre>
+<p><button type="button" data-copy="update">Copy</button></p>
+<p>Your specs are not touched, and lenses you have added are kept. A changed lens can mean that code you already have no longer matches it. To see where, ask the agent to "assess the make lines in spec/make.qspec".</p>
 
 <h2>How it works</h2>
 <ul class="flow">
@@ -130,8 +136,8 @@ h3 { margin: 1.6rem 0 0; font-size: 1.05rem; }
 </ul>
 <p class="soft">This is {{draft}}, and it may still change.</p>
 <script>
-document.getElementById("copy").onclick = async e => {
-  const prompt = document.getElementById("prompt"), button = e.currentTarget;
+for (const button of document.querySelectorAll("[data-copy]")) button.onclick = async () => {
+  const prompt = document.getElementById(button.dataset.copy);
   try { await navigator.clipboard.writeText(prompt.textContent); button.textContent = "Copied"; }
   catch { getSelection().selectAllChildren(prompt); button.textContent = "Selected, now copy it"; }
   setTimeout(() => button.textContent = "Copy", 2500);

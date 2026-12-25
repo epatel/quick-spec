@@ -62,7 +62,13 @@ Open your AI agent in the project and paste this:
 
 > Read https://epatel.github.io/quick-spec/setup.md in full (curl -fsSL prints it as it is) and follow it to set up QSpec in this project.
 
-It adds the language files in `qspec/`, a note in `CLAUDE.md` or `AGENTS.md`, and a first draft of a spec in `spec/`. The same prompt updates them later.
+It adds the language files in `qspec/`, a note in `CLAUDE.md` or `AGENTS.md`, and a first draft of a spec in `spec/`.
+
+To get a newer draft later, paste this:
+
+> Update QSpec in this project: read https://epatel.github.io/quick-spec/setup.md in full (curl -fsSL prints it as it is) and follow it. Show me what changed before you copy anything.
+
+Your specs are not touched, and lenses you have added are kept. Afterwards, assess the make lines to see whether a changed lens affects your code.
 
 ## Use it
 
