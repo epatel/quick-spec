@@ -1,4 +1,4 @@
-# QSpec, draft 0.8
+# QSpec, draft 0.9
 
 QSpec is a compact notation for telling an AI agent what to build.
 A **spec** says what exists, once. A **lens** says what each part of a spec becomes.
@@ -47,6 +47,7 @@ So does any delete that would break a `rule` or leave a `+` link empty.
 **Steps** in a `do` are pseudo code, run in order, all or nothing. `fail code "message" if ...` stops it.
 
 - `create Card(title) in board` makes a Card owned by `board`. `title` fills the field or link of that name; `title: x` fills it with `x`.
+- `card.due = nothing` clears an optional field or link.
 - `delete card` deletes it, with what it owns. The links above say what happens to the rest.
 - An argument without a type takes it, with its constraints, from the field or link of the same name on the thing the `do` creates or changes.
 - A value that breaks a constraint is refused before the `do` starts.

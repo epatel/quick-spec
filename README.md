@@ -106,7 +106,10 @@ A draft; the notation still changes.
   with the brief alone they did not, and nobody had told it to. QSpec cost least: $2.06 per copy, against $2.73 with the example and $2.27 with the brief alone.
   After the change, one QSpec copy let an extended loan overlap another one, which the request had not mentioned but the other eight prevented.
   It was a small app, three runs of each, and the author wrote both specs and the checks.
-- That test also covered the present `ui` lens, and `states` events that carry data without a `do` of their own. All three QSpec copies got those events right.
-  The `ui` lens turns every list of things with a choice field into columns, also where a plain sorted list was wanted. That is not settled yet.
+- That test also covered the `ui` lens of draft 0.8, and `states` events that carry data without a `do` of their own. All three QSpec copies got those events right.
+  But the `ui` lens turned every list of things with a choice field into columns, also where a plain sorted list was wanted.
+- Draft 0.9 settles that, and other points those agents had to guess: columns come only from `group`, what a `do` answers, what `allow` does to a list, and who "me" is.
+  One agent that saw only the QSpec files built the lending app from it, once. It guessed none of these again, except whether the notes of a loan you may not read are refused or left out.
+  The board, which does use `group`, has not been built from draft 0.9.
 - Not tested with a fresh agent: `assess` in its present wording. Not tested at all: large apps, and people other than the author writing the specs.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.

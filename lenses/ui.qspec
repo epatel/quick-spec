@@ -6,7 +6,6 @@ lens ui
   ~ calm, dense, works with keyboard and on a phone
   thing         => card-like block showing its fields
   field         => label and value
-  field: a | b  => one column per choice, items grouped by it
   is            => the parent's fields first, then its own
   has           => list inside the owner
   ->            => the target's name as a small tag

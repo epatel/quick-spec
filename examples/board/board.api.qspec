@@ -3,7 +3,7 @@ use board
 use ../../ext/api
 
 version "1"
-login bearer token
+login bearer token as Member
 
 with Board
   allow its members
