@@ -19,15 +19,16 @@ A notation for specifications read by AI agents. Read `QSPEC.md` before touching
 
 ## The ledger example
 
-- Follow `WORKING.md`: the spec first, then both programs, then the tests, then assess.
-- The C and Rust programs must behave the same, except for accepted differences and wording the spec leaves open.
+- Follow `WORKING.md`: the spec first, then all three programs, then the tests, then assess.
+- The C, Rust and Python programs must behave the same, except for accepted differences and wording the spec leaves open.
 
 Build and test everything from the project root:
 
 ```sh
 make -C examples/ledger/c all test
 (cd examples/ledger/rust && cargo build --release && cargo test)
-python3 examples/ledger/accept.py c=$PWD/examples/ledger/c/ledger rust=$PWD/examples/ledger/rust/target/release/ledger
+(cd examples/ledger/python && python3 -W error -m unittest)
+python3 examples/ledger/accept.py c=$PWD/examples/ledger/c/ledger rust=$PWD/examples/ledger/rust/target/release/ledger python=$PWD/examples/ledger/python/ledger
 ```
 
 `make test` in `c/` runs the tests twice, the second time with the address and undefined behaviour sanitizers.

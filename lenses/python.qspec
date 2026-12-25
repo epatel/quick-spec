@@ -1,0 +1,11 @@
+use program
+
+lens python is program
+  ~ Python 3.9 or newer, type hints, nothing to install
+  ~ no warnings with "python3 -W error"
+  thing    +> class
+  is       => subclass, with the extra fields
+  has      => list in the owner
+  do       +> method on its first argument's type
+  fail     => exception with the code and the message; only the command layer catches it and prints it
+  program  => executable file {name} in the output folder, first line "#!/usr/bin/env python3", with its modules next to it; tests run with "python3 -m unittest"

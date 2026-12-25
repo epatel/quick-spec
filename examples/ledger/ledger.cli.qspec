@@ -20,6 +20,8 @@ write money as "-12.50": always two decimals as output, also in the store
   reading the store counts as input; the next change writes such money back with two decimals
 write date as "2026-02-28": a real calendar date
 
+text is UTF-8, as input and in the store; anything else is malformed
+
 store Ledger in --file
   plain text, one line per account or transfer, mixed, in the order created
   no file is an empty ledger; a command that only reads, or that fails, leaves the file as it was

@@ -1,6 +1,6 @@
 use ../ext/cli
 
-# Shared by every language: the c and rust lenses start from it.
+# Shared by every language: the c, rust and python lenses start from it.
 lens program
   ~ one small command line program, standard library only, no network
   ~ readable first: short functions, names from the spec

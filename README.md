@@ -12,8 +12,10 @@ flowchart LR
   D --> A((AI agent))
   L1[lens c] --> A
   L2[lens rust] --> A
+  L3[lens python] --> A
   A --> C[C program]
   A --> R[Rust program]
+  A --> P[Python program]
 ```
 
 The idea comes from C macros, where one file of declarations can be included many times and mean something new each time.
@@ -48,9 +50,9 @@ A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so
 | `initial-idea.md` | The note the project started from |
 | `WORKING.md` | Rules for an agent, so that the specs stay true while the code changes. Copy them into your project |
 | `ext/` | Extra words: `ui`, `api` and `cli` for one kind of output, `states` for things that move between states |
-| `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, and `program`, the base of the last two |
+| `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, `python`, and `program`, the base of the last three |
 | `examples/board/` | A team task board: spec, UI details and API details. No built version is kept here |
-| `examples/ledger/` | A money ledger for the command line, built in C and in Rust from the same spec |
+| `examples/ledger/` | A money ledger for the command line, built in C, Rust and Python from the same spec |
 | `utils/` | Colours for `.qspec` files in VS Code and in Finder's Quick Look, and state diagrams as an HTML page |
 
 ## Use it
@@ -65,15 +67,16 @@ To check a program against its spec later:
 
 ## Try the ledger
 
-Needs a C compiler, `make`, Rust 1.87 or newer, and Python 3. Only tested on macOS.
+Needs a C compiler, `make`, Rust 1.87 or newer, and Python 3.9 or newer. Only tested on macOS.
 
 ```sh
 make -C examples/ledger/c all test
 (cd examples/ledger/rust && cargo build --release && cargo test)
-python3 examples/ledger/accept.py c=$PWD/examples/ledger/c/ledger rust=$PWD/examples/ledger/rust/target/release/ledger
+(cd examples/ledger/python && python3 -W error -m unittest)
+python3 examples/ledger/accept.py c=$PWD/examples/ledger/c/ledger rust=$PWD/examples/ledger/rust/target/release/ledger python=$PWD/examples/ledger/python/ledger
 ```
 
-The last command runs the same checks on both programs, then compares them on 1,600 random commands.
+The last command runs the same checks on every program, then compares them on 1,600 random commands.
 
 ## Status
 
@@ -110,6 +113,9 @@ A draft; the notation still changes.
   But the `ui` lens turned every list of things with a choice field into columns, also where a plain sorted list was wanted.
 - Draft 0.9 settles that, and other points those agents had to guess: columns come only from `group`, what a `do` answers, what `allow` does to a list, and who "me" is.
   One agent that saw only the QSpec files built the lending app from it, once. It guessed none of these again, except whether the notes of a loan you may not read are refused or left out.
-  The board, which does use `group`, has not been built from draft 0.9.
+  That is now settled too, as refused. The board, which does use `group`, was then built once in the same way, as SQL, API and page, and met its checks. Nothing has tested `= nothing`.
+- **A new language took one short lens.** An agent that saw only the QSpec files built the ledger in Python from `lenses/python`, for $1.00. It passed all 101 acceptance checks at once
+  and matched the C and Rust programs on 1,600 random commands. Reading the code and trying odd input then showed a crash on numbers with thousands of digits, and
+  that the spec did not say text must be UTF-8. Both are fixed, and `accept.py` now checks them.
 - Not tested with a fresh agent: `assess` in its present wording. Not tested at all: large apps, and people other than the author writing the specs.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.

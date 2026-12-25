@@ -5,6 +5,7 @@ ext api
     "login none" for an open API, where there is no "me"
   word allow <who>: only they may read this thing or run this do
     a list leaves out what the caller may not read
+    the parts of one thing, such as the notes of a loan, are refused when the caller may not read that thing
   word filter by <fields>: a list can be narrowed by these
   word sort by <fields>: a list can be ordered by these; the first is the default
     add "desc" for the reverse order; a caller can choose only what is written here

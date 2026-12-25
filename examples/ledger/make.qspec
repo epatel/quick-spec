@@ -2,6 +2,8 @@ use ledger.cli
 use ledger.rust
 use ../../lenses/c
 use ../../lenses/rust
+use ../../lenses/python
 
 make c from ledger.cli into c/
 make rust from ledger.rust into rust/
+make python from ledger.cli into python/
