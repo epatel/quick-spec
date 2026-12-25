@@ -46,7 +46,7 @@ A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so
 |---|---|
 | `QSPEC.md` | The language |
 | `WORKING.md` | Rules for an agent, so that the specs stay true while the code changes. Copy them into your project |
-| `ext/` | Extra words for one field: `ui`, `api`, `cli` |
+| `ext/` | Extra words: `ui`, `api` and `cli` for one kind of output, `states` for things that move between states |
 | `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, and `program`, the base of the last two |
 | `examples/board/` | A team task board: spec, UI details and API details. No built version is kept here |
 | `examples/ledger/` | A money ledger for the command line, built in C and in Rust from the same spec |

@@ -10,3 +10,4 @@ lens sql
   -> +          +> "at least one" is left to the application
   rule          => check constraint if one row is enough, otherwise a comment
   do            => skip
+  states        => a comment listing the allowed moves; the application checks them

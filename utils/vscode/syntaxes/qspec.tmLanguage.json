@@ -401,6 +401,43 @@
     "extension-word": {
       "patterns": [
         {
+          "match": "^\\s+(from)\\s+([\\w-]+)\\s+(to)\\s+([\\w-]+)\\s+(by)\\s+(\\w+)",
+          "captures": {
+            "1": {
+              "name": "support.function.qspec"
+            },
+            "2": {
+              "name": "constant.other.choice.qspec"
+            },
+            "3": {
+              "name": "support.function.qspec"
+            },
+            "4": {
+              "name": "constant.other.choice.qspec"
+            },
+            "5": {
+              "name": "support.function.qspec"
+            },
+            "6": {
+              "name": "entity.name.function.qspec"
+            }
+          }
+        },
+        {
+          "match": "^(states)\\s+([A-Z]\\w*)(?:\\.(\\w+))?",
+          "captures": {
+            "1": {
+              "name": "support.function.qspec"
+            },
+            "2": {
+              "name": "entity.name.type.qspec"
+            },
+            "3": {
+              "name": "variable.other.member.qspec"
+            }
+          }
+        },
+        {
           "match": "^([a-z]\\w*)(?=\\s+\\S)",
           "captures": {
             "1": {

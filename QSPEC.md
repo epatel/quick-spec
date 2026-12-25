@@ -1,4 +1,4 @@
-# QSpec, draft 0.6
+# QSpec, draft 0.7
 
 QSpec is a compact notation for telling an AI agent what to build.
 A **spec** says what exists, once. A **lens** says what each part of a spec becomes.
@@ -56,7 +56,7 @@ Constraints, rules and conditions are short plain English. A spec is named by it
 ## Extensions and details
 
 The core above is enough for many specs. When a field such as UI or API needs more words, an **extension** defines them,
-and a **detail file** uses them to say more about one spec. Load them only when the job needs them.
+and a spec or a **detail file** uses them. A spec uses one for what exists, such as states; a detail file for one output, such as UI or API. Load them only when the job needs them.
 
 ```
 # ext/ui.qspec

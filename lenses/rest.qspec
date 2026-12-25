@@ -1,4 +1,5 @@
 use ../ext/api
+use ../ext/states
 
 lens rest
   ~ OpenAPI 3.1, JSON, conventional status codes
@@ -15,6 +16,7 @@ lens rest
   argument        => property {name}
   argument: thing => property {name}_id
   fail   => 422 with { code, message }
+  states => the allowed moves as a table in the description of the field; not_allowed is a 422 like any fail
   login  => security scheme for the whole API; 401 without it
   allow  => 403 for others, and a line in the description
   filter => query parameter {name}

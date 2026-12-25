@@ -1,0 +1,6 @@
+# Words for things that move between states
+ext states
+  word states <Thing.field>: the field is a choice, and it changes only by the moves listed under this line
+    any other change fails with not_allowed "Cannot go from {from} to {to}", before the do's own fails
+    the field's default is where every Thing starts
+  word from <state> to <state> by <do>: an allowed move, made by that do; "any" as the first state means every other state

@@ -1,5 +1,6 @@
 # A small team task board
 use people
+use ../../ext/states
 
 thing Board
   name: text, max 60
@@ -30,6 +31,12 @@ do assign(card: Card, to: Member)
 do set_due(card: Card, due)
   card.due = due
   no date given clears it
+
+states Card.state
+  from todo to doing by move
+  from doing to todo by move
+  from doing to done by move
+  from done to doing by move
 
 do move(card: Card, state)
   fail no_assignee "Assign someone first" if state is done and card has no assignee

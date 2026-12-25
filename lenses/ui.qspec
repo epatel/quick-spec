@@ -1,4 +1,5 @@
 use ../ext/ui
+use ../ext/states
 
 lens ui
   ~ one self-contained HTML page with sample data in memory
@@ -12,4 +13,5 @@ lens ui
   do            => button or direct action on its first argument; other arguments as inputs
   fail          => message next to the control, input kept
   rule          => prevent it in the control when possible
+  states        => offer only the moves allowed from the current state; elsewhere, such as a column to drop on, show that it is refused
   screen        => view with its own #address; the first one is the start page
