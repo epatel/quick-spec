@@ -12,7 +12,7 @@ const onig = require("vscode-oniguruma");
 const here = import.meta.dirname, root = path.join(here, "../.."), quicklook = path.join(here, "../quicklook");
 const grammarFile = path.join(here, "../vscode/syntaxes/qspec.tmLanguage.json");
 const files = fs.readdirSync(root, { recursive: true })
-  .filter(f => f.endsWith(".qspec") && !/node_modules|build\/|target\//.test(f)).map(f => path.join(root, f));
+  .filter(f => f.endsWith(".qspec") && !/node_modules|build\/|target\/|_site\//.test(f)).map(f => path.join(root, f));
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "qspec-"));
 const sdk = execFileSync("xcrun", ["--sdk", "macosx", "--show-sdk-path"], { encoding: "utf8" }).trim();

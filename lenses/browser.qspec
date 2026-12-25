@@ -1,0 +1,14 @@
+use ui
+use ../ext/api
+
+# The page of an app that has a server. For a page on its own, with sample data, use lens ui.
+lens browser is ui
+  ~ one HTML page, a style sheet and plain ES modules; no build step and no dependencies
+  ~ all data comes from the API that lens rest, or a lens built on it, makes from the same spec, at the same address as the page; no sample data
+    the spec's API detail file, if there is one, says how to log in, which lists come in pages, and what is hidden
+  ~ one module has all the fetch calls, and one module each screen
+  ~ text from the server goes in as text, never as HTML
+  do       +> a fetch call to its path in lens rest; its control is off while it waits, and the page then shows what the server answered
+  fail     => the server's message next to the control, input kept
+              when the server cannot be reached, a message that says so, in the same place
+  screen   => a section of the one page, shown and hidden without an address of its own; the first one is shown at the start

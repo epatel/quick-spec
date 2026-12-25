@@ -1,0 +1,23 @@
+use rest
+use sqlite
+
+# The paths, status codes and answers are those of lens rest. This says how they are written in Python.
+lens fastapi is rest
+  ~ Python 3.10 or newer with FastAPI and Pydantic 2, sqlite3 from the standard library; uvicorn runs it, and nothing else is needed at run time
+  ~ the OpenAPI description is the one FastAPI makes, not a file of its own; it need not describe the answers
+  ~ three layers: routes, a small store class that has all the SQL, and the models
+    the store opens the database, runs the migrations, and gives and takes plain values; it knows nothing of HTTP
+  ~ tests with pytest and FastAPI's TestClient, each on a new database file
+  thing    +> its table as lens sqlite makes it; answers are plain dicts with the properties of lens rest, since Pydantic models are for input only
+  field    +> its constraints as limits in Field: min_length, max_length, pattern, ge, le
+              a field that holds JSON is sent and answered as JSON, not as text with JSON in it
+  has      +> a query on the owner's column
+  rule     +> checked by the store, in the transaction of the do
+  do       +> a route function that reads the request, calls one method of the store and answers; its body is a Pydantic model that refuses unknown properties
+              the method does all the steps in one transaction
+  fail     +> the store raises an error of its own with the code and the message, but no HTTP status; the route layer turns it into HTTPException
+              one exception handler makes every answer { code, message } without "detail" around it, also for what Pydantic refuses, which is code invalid,
+              for a path that does not exist, and for an error nobody expected, which is 500 with code internal and goes to the log
+              an id too large for SQLite is simply not found, and a cursor the server did not make is invalid
+  login    +> a dependency, with Depends, that gives "me" to the routes
+  allow    +> checked before the do's own fails; not found comes before both

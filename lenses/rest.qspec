@@ -6,6 +6,7 @@ lens rest
   ~ paths in lower case, :id is a path parameter
   thing  => schema {name}; GET /{many} and GET /{many}/:id
   field  => property {name}
+  field: decimal +> as text, "12.50", so that no digits are lost
   is     => allOf the parent schema
   has    => GET /{of.many}/:id/{name}; property {of.one}_id on the part
   ->     => property {name}_id
@@ -14,6 +15,7 @@ lens rest
   rule   => line in the schema description
   do     => POST /{of.many}/:id/{name}; :id is the first argument, the others go in the body
             answers 201 with what it creates, otherwise 200 with its first argument as it now is, or 204 if that is deleted
+            a first argument that is filled with me is not sent: me stands in its place in the path, as in POST /users/me/save_trip
   argument        => property {name}
   argument: thing => property {name}_id
   fail   => 422 with { code, message }; code invalid for a broken constraint, and for a broken rule that has no fail
@@ -22,6 +24,6 @@ lens rest
   login  => security scheme for the whole API; 401 without it
   allow  => 403 for others, on one thing, the parts under it, or a do; a line in the description
   filter => query parameter with the name of the property it filters by, such as assignee_id
-  sort   => query parameter sort, a list of the allowed values; a value with "desc" is written with - in front
+  sort   => query parameter sort, one of the allowed values; a value with "desc" is written with - in front
   page   => query parameters limit and cursor; answers { items, next_cursor }, where other lists are plain arrays
   limit  => 429 with Retry-After

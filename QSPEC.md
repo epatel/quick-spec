@@ -1,4 +1,4 @@
-# QSpec, draft 0.10
+# QSpec, draft 0.11
 
 QSpec is a compact notation for telling an AI agent what to build.
 A **spec** says what exists, once. A **lens** says what each part of a spec becomes.
@@ -134,6 +134,7 @@ lens sql
   So do the arguments and fails of a `do`, in the form the language or format gives them, unless a line of their own matches them.
 - Any other part that no line matches is not produced. Report it.
 - `lens b is a` starts from lens `a`. For the same left side, `=>` in `b` replaces the line from `a` and `+>` adds to it.
+  Where their `~` lines disagree, `b` wins; the others from `a` still hold.
 - If the target language reserves a name, put the thing's name in front (`ledger_open`) and report it.
 
 ## Make

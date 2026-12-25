@@ -50,7 +50,7 @@ A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so
 | `initial-idea.md` | The note the project started from |
 | `WORKING.md` | Rules for an agent, so that the specs stay true while the code changes. Copy them into your project |
 | `ext/` | Extra words: `ui`, `api` and `cli` for one kind of output, `states` for things that move between states |
-| `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, `python`, and `program`, the base of the last three |
+| `lenses/` | `sql` and `sqlite` for databases; `rest` for an API description and `fastapi` for a server in Python; `ui` for a page on its own and `browser` for the page of an app with a server; `model` for a simulation in JavaScript; `c`, `rust` and `python` for command line programs, with `program` as their base |
 | `examples/board/` | A team task board: spec, UI details and API details. No built version is kept here |
 | `examples/ledger/` | A money ledger for the command line, built in C, Rust and Python from the same spec |
 | `site/` | The [web page](https://epatel.github.io/quick-spec/) and `setup.md`, the instructions an agent follows. Published by a push to `main` |
@@ -135,5 +135,8 @@ A draft; the notation still changes.
 - The setup prompt was tried with three fresh agents: in an empty project, in one with code, and in one with an older QSpec and a lens its owner had changed.
   All three did what was wanted, and the last one asked before replacing anything. It took a line that a newer draft had dropped to be the owner's own,
   and the second put requirements in comments. The instructions now warn about both, and have not been tried again.
+- **Lenses can build on lenses.** `fastapi` starts from `rest` and `sqlite` from `sql`. A fresh agent built a small app with a server and a page from them (draft 0.11), and another built a kiln controller with `model`.
+  The model passed all 49 checks and the page all of its checks in Chrome. The server passed 72 of 74: an id or a cursor that cannot exist gave a bare error. The lens now covers that, and a second build from it no longer had the fault.
+  A third agent then added a field: the spec first, a new migration at the end, and the data of an old database kept. The lines about the answers in OpenAPI and about unknown ids in `model` were added afterwards and are not tested.
 - Not tested at all: large apps, and people other than the author writing the specs.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.

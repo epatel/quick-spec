@@ -1,0 +1,23 @@
+use ../ext/states
+
+# The inside of a simulation, a controller or a game: what happens, with nothing around it.
+lens model
+  ~ JavaScript in plain ES modules that run in a browser and in Node; no dependencies and no DOM
+  ~ pure functions: no clock, no random numbers, no input or output; such values come in as arguments
+  ~ names from the spec as they are written
+  ~ tests with "node --test"
+  thing          => plain object that survives JSON unchanged, made by a function create_{one} that fills in the defaults
+                    the state is the object of the thing that owns all the others
+                    ids are counted in the state, so that the same calls give the same ids
+  field          => property {name}; an optional one that is not there is null
+  field: date    => text, "2026-02-28"
+  field: datetime  => text in UTC, "2026-02-28T09:30:00Z"
+  is             => the parent's properties and its own in one object, with the name of the thing in kind
+  has            => array in the owner
+  ->             => property {name}_id
+  -> *           => property {one}_ids, array
+  do             => exported function {name}(state, ...) that returns the new state and leaves the one it got as it was
+                    the thing that is the state is not an argument of its own; other things are given by id, and one that does not exist is the fail not_found
+  rule           => checked in one place, on the new state, before it is returned
+  fail           => throws an Error with code and message; so does a broken constraint or rule that has no fail, with code invalid
+  states         => a table of the allowed moves, and one transition function that looks them up and refuses the rest with not_allowed
