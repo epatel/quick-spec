@@ -26,7 +26,9 @@ store Ledger in --file
   plain text, one line per account or transfer, mixed, in the order created
   no file is an empty ledger; a command that only reads, or that fails, leaves the file as it was
   a file that may not be written is never replaced; that is exit 4, and commands that only read still work
+  the same when no new file can be made in its folder, even if the file itself may be written
   ~ never leave a half-written file behind
+  reading checks the rules line by line: a balance below its floor after any line is exit 3 for that line, whatever comes later
   line Account "account {name}"
   line Limited "limited {name} {floor}"
   line Transfer "transfer {on} {from.name} {to.name} {amount} {note}"

@@ -85,7 +85,10 @@ A draft; the notation still changes.
 - Agents that saw only the QSpec files built the ledger in C and in Rust, from draft 0.3, before the first commit here. The two programs behave the same in the tests.
   Since then they have been fixed and extended with the spec, not built again, and no record of the first build is kept.
 - An agent given the spec and the programs found a planted mismatch, and two real bugs the tests had missed.
-  In a second test, of `assess` in draft 0.6, another agent found all three planted faults while the programs' own tests passed. The wording has been made clearer since.
+  In a second test, of `assess` in draft 0.6, another agent found all three planted faults while the programs' own tests passed.
+  With the present wording, an agent found all 11 problems planted in the C, Rust and Python programs and an `accept` line, one of them only as suspected, again with every test passing.
+  It wrongly said that a test did not cover a fault, when the test expected it. A second agent, given the untouched ledger, raised no false alarm. It did find a line in the Python lens
+  that the program does not follow and five places where the spec can be read in more than one way, and the first agent mentioned none of these. The lens line and two of the five places are now settled. One run each, with faults chosen by the author.
 - **QSpec has not been shown to beat plain prose.** One agent built the board's page from QSpec (draft 0.5), another from a prose brief with the same content.
   Of 29 checks fixed in advance, the prose page passed 29 and the QSpec page 28, with one partly met. The QSpec files were about 15% shorter,
   but the agent also had to read the language page. It was one agent on each side, and the author of both versions did the scoring.
@@ -117,5 +120,5 @@ A draft; the notation still changes.
 - **A new language took one short lens.** An agent that saw only the QSpec files built the ledger in Python from `lenses/python`, for $1.00. It passed all 101 acceptance checks at once
   and matched the C and Rust programs on 1,600 random commands. Reading the code and trying odd input then showed a crash on numbers with thousands of digits, and
   that the spec did not say text must be UTF-8. Both are fixed, and `accept.py` now checks them.
-- Not tested with a fresh agent: `assess` in its present wording. Not tested at all: large apps, and people other than the author writing the specs.
+- Not tested at all: large apps, and people other than the author writing the specs.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.

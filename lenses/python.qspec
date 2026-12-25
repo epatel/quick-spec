@@ -7,5 +7,5 @@ lens python is program
   is       => subclass, with the extra fields
   has      => list in the owner
   do       +> method on its first argument's type
-  fail     => exception with the code and the message; only the command layer catches it and prints it
+  fail     => exception with the code and the message; only the command layer prints it
   program  => executable file {name} in the output folder, first line "#!/usr/bin/env python3", with its modules next to it; tests run with "python3 -m unittest"
