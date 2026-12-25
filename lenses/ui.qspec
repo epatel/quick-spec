@@ -14,4 +14,5 @@ lens ui
   fail          => message next to the control, input kept
   rule          => prevent it in the control when possible
   states        => offer only the moves allowed from the current state; elsewhere, such as a column to drop on, show that it is refused
+                   an event that carries data asks for it before the move, in a small form
   screen        => view with its own #address; the first one is the start page

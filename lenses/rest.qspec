@@ -17,6 +17,7 @@ lens rest
   argument: thing => property {name}_id
   fail   => 422 with { code, message }
   states => the allowed moves as a table in the description of the field; not_allowed is a 422 like any fail
+            an event is a POST like any do, with its data in the body, also when the spec has no do for it
   login  => security scheme for the whole API; 401 without it
   allow  => 403 for others, and a line in the description
   filter => query parameter {name}

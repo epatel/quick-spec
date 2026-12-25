@@ -50,7 +50,7 @@ A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so
 | `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, and `program`, the base of the last two |
 | `examples/board/` | A team task board: spec, UI details and API details. No built version is kept here |
 | `examples/ledger/` | A money ledger for the command line, built in C and in Rust from the same spec |
-| `utils/` | Colours for `.qspec` files in VS Code and in Finder's Quick Look |
+| `utils/` | Colours for `.qspec` files in VS Code and in Finder's Quick Look, and state diagrams as an HTML page |
 
 ## Use it
 

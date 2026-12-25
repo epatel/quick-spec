@@ -1,11 +1,13 @@
 # Utilities
 
-Colours for `.qspec` files. Both tools read the same rules: `vscode/syntaxes/qspec.tmLanguage.json`.
+Colours for `.qspec` files, and a page that draws their state machines.
+The two colouring tools read the same rules: `vscode/syntaxes/qspec.tmLanguage.json`.
 
 | Path | Holds | Install |
 |---|---|---|
 | `vscode/` | Extension for VS Code and Cursor. Also colours code blocks marked `qspec` in Markdown | `vscode/install.sh` |
 | `quicklook/` | Preview in Finder: select a `.qspec` file and press Space. macOS 12 or newer | `quicklook/build.sh install` |
+| `states/` | Draws each `states` block (see `ext/states.qspec`) as a diagram in an HTML page, with the data each event carries. Lists unknown or unreachable states, and events whose data doesn't match. Python 3, nothing to install | |
 | `test/` | Checks that both tools colour every `.qspec` file in the project the same way | |
 
 ## Changing the grammar
@@ -32,3 +34,14 @@ To remove it:
 pluginkit -r ~/Applications/QLSpec.app/Contents/PlugIns/SpecPreview.appex
 rm -rf ~/Applications/QLSpec.app && qlmanage -r
 ```
+
+## State diagrams
+
+```sh
+utils/states/qspec-states.py examples/board/board.qspec -o board-states.html
+utils/states/qspec-states.py --mermaid examples/board/board.qspec
+```
+
+The page needs a network connection to draw the diagrams, since it loads Mermaid from a CDN.
+`--mermaid` prints only the diagram text, to paste into Markdown. Problems found are also written to standard error.
+

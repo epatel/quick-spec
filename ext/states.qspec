@@ -3,4 +3,9 @@ ext states
   word states <Thing.field>: the field is a choice, and it changes only by the moves listed under this line
     any other change fails with not_allowed "Cannot go from {from} to {to}", before the do's own fails
     the field's default is where every Thing starts
-  word from <state> to <state> by <do>: an allowed move, made by that do; "any" as the first state means every other state
+  word from <state> to <state> by <event>: an allowed move, made by that event; "any" as the first state means every other state
+    the event is a do whose first argument is the Thing; its other arguments are the data the event carries
+    the data can be written on the move, as in a do: by ship(tracking: text, carrier: text?)
+    an event on several moves carries the same data; it is enough to write it on one of them
+    with a do of the same name, the data is that do's arguments, and the do says what happens
+    without one, the move is all the do there is: it sets the field, and stores each piece of data in the field of the Thing with the same name, if there is one
