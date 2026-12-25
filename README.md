@@ -91,7 +91,15 @@ A draft; the notation still changes.
   Small gaps left by the changes: 2 with QSpec and 2 with prose; with the rules in `WORKING.md`, or the same rules written for prose, 0 and 1.
   That is one run of each, on a small program, and every copy's `CLAUDE.md` pointed to the spec. A brief that nothing points to was not tested.
 - What can be recommended so far works with either notation: keep the spec in the repo, point to it from `CLAUDE.md`, change it with the code, and assess it.
-- The board page test found two gaps in the board spec: no way to set a due date, and an unclear card page. Both are fixed, but nothing has been built from the fixed spec.
-- Not tested with a fresh agent: the board's API details; the `sql`, `rest` and `ui` lenses; the `states` extension and the data its events carry;
-  `assess` in its present wording; and the main idea, one spec with many lenses: whether QSpec helps when one change must reach several outputs.
+- The board page test found two gaps in the board spec: no way to set a due date, and an unclear card page. Both are fixed; the page has not been built again since.
+- An agent that saw only the QSpec files (draft 0.8) built the board's SQL and its API description in one go. They met all 27 checks written before
+  its output was read, and the SQL ran in PostgreSQL. There was no prose version to compare with. It was one run, scored by the author of the spec.
+- **Nor has it been shown to keep several outputs in step better than prose.** Six copies of the board, three with a QSpec (draft 0.8) and three with a prose spec,
+  started from the same SQL and API description and got the same four requests, each in a fresh session, and none named a file. After every request, in all six,
+  the SQL and the API agreed with each other and the spec had been updated. One prose copy gave an action another name in the spec than in the API.
+  Two QSpec copies, told to rename cards to tasks everywhere, also changed the examples in the shared language files.
+  The QSpec sessions cost about 17% more. The prose spec also said how things become SQL and an API, which most briefs do not,
+  and the author of both specs wrote the requests and the checks.
+- Not tested with a fresh agent: the `ui` lens since draft 0.5; `states` events that carry data without a `do` of their own;
+  `assess` in its present wording; one change that must reach more than two outputs; and lenses used for a second app, where they should save the most.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.
