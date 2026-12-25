@@ -53,7 +53,16 @@ A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so
 | `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, `python`, and `program`, the base of the last three |
 | `examples/board/` | A team task board: spec, UI details and API details. No built version is kept here |
 | `examples/ledger/` | A money ledger for the command line, built in C, Rust and Python from the same spec |
+| `site/` | The [web page](https://epatel.github.io/quick-spec/) and `setup.md`, the instructions an agent follows. Published by a push to `main` |
 | `utils/` | Colours for `.qspec` files in VS Code and in Finder's Quick Look, and state diagrams as an HTML page |
+
+## Start in your own project
+
+Open your AI agent in the project and paste this:
+
+> Read https://epatel.github.io/quick-spec/setup.md in full (curl -fsSL prints it as it is) and follow it to set up QSpec in this project.
+
+It adds the language files in `qspec/`, a note in `CLAUDE.md` or `AGENTS.md`, and a first draft of a spec in `spec/`. The same prompt updates them later.
 
 ## Use it
 

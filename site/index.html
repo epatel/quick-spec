@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QSpec</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A compact notation for telling AI agents what to build.">
+<style>
+:root { color-scheme: light dark; --bg: #fbfaf7; --ink: #22252a; --soft: #5d636d; --line: #dcd9d0; --box: #f1efe8; --key: #1f5f8b; --act: #1f5f8b; --on: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #17191c; --ink: #e6e4de; --soft: #a2a7af; --line: #34383e; --box: #202327; --key: #8cc4ea; --act: #8cc4ea; --on: #14202a; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 46rem; padding: 3.5rem 1.25rem 4rem; background: var(--bg); color: var(--ink); font: 1.05rem/1.6 system-ui, sans-serif; }
+h1 { margin: 0; font-size: 2.4rem; line-height: 1.15; }
+h2 { margin: 2.8rem 0 .6rem; font-size: 1.25rem; }
+p { margin: .6rem 0; }
+.lead { font-size: 1.2rem; }
+.soft { color: var(--soft); font-size: .95rem; }
+a { color: var(--act); }
+pre { margin: .8rem 0; padding: 1rem 1.1rem; overflow-x: auto; background: var(--box); border: 1px solid var(--line); border-radius: 8px; font: .9rem/1.55 ui-monospace, Menlo, Consolas, monospace; }
+.prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
+pre b { color: var(--key); font-weight: 600; }
+code { font: .92em ui-monospace, Menlo, Consolas, monospace; }
+button { padding: .5rem 1rem; border: 0; border-radius: 6px; background: var(--act); color: var(--on); font: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--act); outline-offset: 3px; }
+li { margin: .3rem 0; }
+</style>
+</head>
+<body>
+<h1>QSpec</h1>
+<p class="lead">A compact notation for telling AI agents what to build.</p>
+<p>You describe a thing once, in a spec. A lens says what each part of it becomes: a database, an API, a page, a program. The spec stays in your project and changes together with the code.</p>
+
+<h2>Add it to your project</h2>
+<p>Open your AI agent in the project and paste this:</p>
+<pre class="prompt" id="prompt">Read https://epatel.github.io/quick-spec/setup.md in full (curl -fsSL prints it as it is) and follow it to set up QSpec in this project.</pre>
+<p><button type="button" id="copy">Copy</button></p>
+<p>The agent adds two folders, <code>qspec/</code> and <code>spec/</code>, and a short note in <code>CLAUDE.md</code> or <code>AGENTS.md</code>. It drafts a first spec with you, then waits. It installs nothing. Run it again later to get a newer draft.</p>
+
+<h2>What a spec looks like</h2>
+<pre><b>thing</b> Card
+  title: text, max 80
+  state: todo | doing | done = todo
+  due: date?
+  <b>has</b> comments: Comment*
+  <b>-&gt;</b> assignee: Member?
+  <b>rule</b> state done needs assignee
+
+<b>do</b> assign(card: Card, to: Member)
+  <b>fail</b> not_on_board "Not on this board" if to not in card.board.members
+  card.assignee = to
+  ~ let the new assignee know</pre>
+<p>A plain line is exact. <code>~</code> leaves the how to the agent. <code>??</code> means undecided, so the agent must ask.</p>
+
+<h2>Read more</h2>
+<ul>
+<li><a href="https://github.com/epatel/quick-spec/blob/main/QSPEC.md">QSPEC.md</a>, the whole language</li>
+<li><a href="https://github.com/epatel/quick-spec/blob/main/WORKING.md">WORKING.md</a>, how an agent keeps the spec and the code in step</li>
+<li><a href="https://github.com/epatel/quick-spec/blob/main/site/setup.md">setup.md</a>, what your agent will be told to do</li>
+<li><a href="qspec.tar.gz">qspec.tar.gz</a>, the files, if you would rather copy them yourself</li>
+<li><a href="https://github.com/epatel/quick-spec">The repository</a>, with examples, and what has and has not been tested</li>
+</ul>
+<p class="soft">This is {{draft}}, and it may still change. It has been tried on small apps only.</p>
+<script>
+document.getElementById("copy").onclick = async e => {
+  const prompt = document.getElementById("prompt"), button = e.currentTarget;
+  try { await navigator.clipboard.writeText(prompt.textContent); button.textContent = "Copied"; }
+  catch { getSelection().selectAllChildren(prompt); button.textContent = "Selected, now copy it"; }
+  setTimeout(() => button.textContent = "Copy", 2500);
+};
+</script>
+</body>
+</html>
