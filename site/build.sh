@@ -8,6 +8,6 @@ cp -R QSPEC.md WORKING.md ext lenses _site/qspec/
 draft=$(sed -n '1s/^# QSpec, //p' QSPEC.md)
 [ -n "$draft" ]
 sed "s/{{draft}}/$draft/" site/index.html >_site/index.html
-cp site/setup.md _site/
+cp site/setup.md site/board.png _site/
 COPYFILE_DISABLE=1 tar -czf _site/qspec.tar.gz -C _site qspec
 echo "_site: $draft, $(find _site/qspec -type f | wc -l | tr -d ' ') language files"

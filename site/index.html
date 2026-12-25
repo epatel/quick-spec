@@ -17,19 +17,31 @@ p { margin: .6rem 0; }
 .lead { font-size: 1.2rem; }
 .soft { color: var(--soft); font-size: .95rem; }
 a { color: var(--act); }
-pre { margin: .8rem 0; padding: 1rem 1.1rem; overflow-x: auto; background: var(--box); border: 1px solid var(--line); border-radius: 8px; font: .9rem/1.55 ui-monospace, Menlo, Consolas, monospace; }
+pre { margin: .8rem 0; padding: 1rem 1.1rem; overflow-x: auto; background: var(--box); border: 1px solid var(--line); border-radius: 8px; font: .82rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
 .prompt { white-space: pre-wrap; overflow-wrap: anywhere; }
 pre b { color: var(--key); font-weight: 600; }
 code { font: .92em ui-monospace, Menlo, Consolas, monospace; }
 button { padding: .5rem 1rem; border: 0; border-radius: 6px; background: var(--act); color: var(--on); font: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--act); outline-offset: 3px; }
 li { margin: .3rem 0; }
+.flow { display: flex; align-items: stretch; gap: .6rem; margin: 1.2rem 0; padding: 0; list-style: none; }
+.flow li { flex: 1; margin: 0; padding: .8rem .9rem; background: var(--box); border: 1px solid var(--line); border-radius: 8px; font-size: .95rem; line-height: 1.45; }
+.flow li.to { flex: 0 0 auto; align-self: center; padding: 0; background: none; border: 0; color: var(--soft); }
+.flow b { display: block; }
+table { width: 100%; margin: .8rem 0; border-collapse: collapse; }
+th, td { padding: .5rem .8rem .5rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+td:first-child { white-space: nowrap; }
+figure { margin: 1.2rem 0; }
+img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+figcaption, h3 + p { margin-top: .4rem; }
+h3 { margin: 1.6rem 0 0; font-size: 1.05rem; }
+@media (max-width: 36rem) { .flow { flex-direction: column; } .flow li.to { transform: rotate(90deg); } }
 </style>
 </head>
 <body>
 <h1>QSpec</h1>
 <p class="lead">A compact notation for telling AI agents what to build.</p>
-<p>You describe a thing once, in a spec. A lens says what each part of it becomes: a database, an API, a page, a program. The spec stays in your project and changes together with the code.</p>
+<p>You describe your product once, in a short text file that both you and an agent can read. The agent makes the database, the API, the page or the program from it. The file stays in your project, and changes together with the code.</p>
 
 <h2>Add it to your project</h2>
 <p>Open your AI agent in the project and paste this:</p>
@@ -37,7 +49,20 @@ li { margin: .3rem 0; }
 <p><button type="button" id="copy">Copy</button></p>
 <p>The agent adds two folders, <code>qspec/</code> and <code>spec/</code>, and a short note in <code>CLAUDE.md</code> or <code>AGENTS.md</code>. It drafts a first spec with you, then waits. It installs nothing. Run it again later to get a newer draft.</p>
 
-<h2>What a spec looks like</h2>
+<h2>How it works</h2>
+<ul class="flow">
+<li><b>Spec</b>What exists, and what can happen</li>
+<li class="to" aria-hidden="true">+</li>
+<li><b>Lens</b>What each part becomes, for one kind of output</li>
+<li class="to" aria-hidden="true">&rarr;</li>
+<li><b>Agent</b>Reads both, builds, and lists what it had to guess</li>
+<li class="to" aria-hidden="true">&rarr;</li>
+<li><b>Output</b>SQL, API, page or program</li>
+</ul>
+<p>One spec goes through many lenses, and one lens serves many projects. There are lenses for SQL, REST APIs, web pages, and command line programs in C, Rust and Python. A new one is short: the Python lens is 11 lines. There is no compiler and nothing to install, since the agent does the reading.</p>
+
+<h2>One spec, several outputs</h2>
+<p>This is part of the spec for a team task board:</p>
 <pre><b>thing</b> Card
   title: text, max 80
   state: todo | doing | done = todo
@@ -47,10 +72,53 @@ li { margin: .3rem 0; }
   <b>rule</b> state done needs assignee
 
 <b>do</b> assign(card: Card, to: Member)
-  <b>fail</b> not_on_board "Not on this board" if to not in card.board.members
+  <b>fail</b> not_on_board "Not a member of this board" if to not in card.board.members
   card.assignee = to
   ~ let the new assignee know</pre>
-<p>A plain line is exact. <code>~</code> leaves the how to the agent. <code>??</code> means undecided, so the agent must ask.</p>
+<p>An agent that had seen only the QSpec files made these from it, in one go:</p>
+<h3>Database</h3>
+<pre>CREATE TABLE cards (
+    title       text NOT NULL CHECK (char_length(title) &lt;= 80),
+    state       text NOT NULL DEFAULT 'todo'
+                CHECK (state IN ('todo', 'doing', 'done')),
+    due         date,
+    assignee_id bigint REFERENCES members (id) ON DELETE SET NULL,
+    CONSTRAINT cards_done_needs_assignee
+                CHECK (state &lt;&gt; 'done' OR assignee_id IS NOT NULL)
+    ...</pre>
+<h3>API</h3>
+<pre>POST /cards/{id}/assign   { "to_id": 2 }
+200  the card as it now is
+422  { "code": "not_on_board", "message": "Not a member of this board" }</pre>
+<h3>Page</h3>
+<figure><img src="board.png" width="1100" height="470" alt="A task board with the columns To do, In progress and Done. Each card shows its title, assignee and due date, and an overdue card is marked in red.">
+<figcaption class="soft">A second small file says what is special for the screen: which parts to show, columns by state, and that dragging a card moves it.</figcaption></figure>
+
+<h2>The notation</h2>
+<table>
+<tr><th>Write</th><th>Means</th></tr>
+<tr><td><code>thing A is B</code></td><td>Every A is also a B</td></tr>
+<tr><td><code>has cards: Card*</code></td><td>Owns any number of cards</td></tr>
+<tr><td><code>-&gt; assignee: Member?</code></td><td>Refers to one member, or none</td></tr>
+<tr><td><code>do</code>, <code>fail</code></td><td>Something that can happen, and what stops it</td></tr>
+<tr><td>a plain line</td><td>Exact: do this, with these names</td></tr>
+<tr><td><code>~ line</code></td><td>Intent: the agent decides how</td></tr>
+<tr><td><code>?? line</code></td><td>Undecided: the agent asks</td></tr>
+</table>
+<p>That is most of it. Extensions add words for screens, APIs, command lines and things that move between states.</p>
+
+<h2>Keeping it true</h2>
+<p>Specs tend to be forgotten once the code runs. QSpec has two habits against that. A change starts in the spec, and then reaches everything made from it. And you can ask an agent to <em>assess</em>: to check the code against the spec, line by line, and list the differences without changing anything.</p>
+
+<h2>What the tests show so far</h2>
+<p>Fresh agents did the work, from the files alone. Most of the checks were written before anyone saw the result.</p>
+<ul>
+<li>One spec for a small money ledger became programs in C, Rust and Python. After a few fixes, to the code and to the spec, they behave the same on 1,600 random commands, apart from one accepted difference.</li>
+<li>An agent asked to assess that ledger found all 11 planted problems while every test passed. Another raised no false alarm on the untouched version.</li>
+<li>The lenses carried the conventions of one app over to a second one, at a lower cost than pointing to the first app as an example.</li>
+<li><strong>It has not been shown to give more correct results than a good brief in plain prose.</strong> Both did well, and in one test QSpec cost about 17% more.</li>
+</ul>
+<p class="soft">All of this is on small apps, with few runs, and one author behind the specs and the checks. The <a href="https://github.com/epatel/quick-spec#status">README</a> has the details.</p>
 
 <h2>Read more</h2>
 <ul>
@@ -60,7 +128,7 @@ li { margin: .3rem 0; }
 <li><a href="qspec.tar.gz">qspec.tar.gz</a>, the files, if you would rather copy them yourself</li>
 <li><a href="https://github.com/epatel/quick-spec">The repository</a>, with examples, and what has and has not been tested</li>
 </ul>
-<p class="soft">This is {{draft}}, and it may still change. It has been tried on small apps only.</p>
+<p class="soft">This is {{draft}}, and it may still change.</p>
 <script>
 document.getElementById("copy").onclick = async e => {
   const prompt = document.getElementById("prompt"), button = e.currentTarget;

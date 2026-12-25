@@ -132,5 +132,8 @@ A draft; the notation still changes.
 - **A new language took one short lens.** An agent that saw only the QSpec files built the ledger in Python from `lenses/python`, for $1.00. It passed all 101 acceptance checks at once
   and matched the C and Rust programs on 1,600 random commands. Reading the code and trying odd input then showed a crash on numbers with thousands of digits, and
   that the spec did not say text must be UTF-8. Both are fixed, and `accept.py` now checks them.
+- The setup prompt was tried with three fresh agents: in an empty project, in one with code, and in one with an older QSpec and a lens its owner had changed.
+  All three did what was wanted, and the last one asked before replacing anything. It took a line that a newer draft had dropped to be the owner's own,
+  and the second put requirements in comments. The instructions now warn about both, and have not been tried again.
 - Not tested at all: large apps, and people other than the author writing the specs.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.

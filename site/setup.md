@@ -26,7 +26,8 @@ Do the steps in order. Do not commit, and do not build anything yet.
    It holds only text: `QSPEC.md`, `WORKING.md`, and `.qspec` files in `ext/` and `lenses/`. If you see anything else, stop and tell the user.
 2. New: copy `$tmp/qspec` into the project as `qspec/`.
    Update: compare it with the project's `qspec/` first (`diff -r`). Show the user which files differ, and copy only after a yes:
-   they may have changed files on purpose. Never delete lenses or words they have added.
+   they may have changed files on purpose. A line that only the project has may be their own, or one that the newer draft has dropped.
+   Do not claim to know which; ask. Never delete lenses or words they have added.
 3. Delete the temporary folder.
 4. Read `qspec/QSPEC.md` and `qspec/WORKING.md` in full.
 
@@ -50,6 +51,7 @@ and follow `qspec/WORKING.md` for every change: the spec first, then the code.
 2. Write `spec/<name>.qspec`. Keep it short: what exists and what can happen.
    - Use `~` where the agent may decide how.
    - Use `??` for everything you do not know. Do not guess, and do not present a guess as the user's wish.
+   - `#` is a note for people and never a requirement. Write a requirement as a plain line, indented under the line it adds to.
    - What is special for one output, such as screens, an API or a command line, goes in a file of its own, such as `spec/<name>.ui.qspec`.
 3. Write `spec/make.qspec` with one `make` line per output. Paths are relative to that file, so the lenses are at `../qspec/lenses/` and the project root is `../`.
    Use a lens from `qspec/lenses/`. If none fits the project's language or framework, say so and offer to write a short one in `qspec/lenses/`.
