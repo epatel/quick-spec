@@ -100,6 +100,13 @@ A draft; the notation still changes.
   Two QSpec copies, told to rename cards to tasks everywhere, also changed the examples in the shared language files.
   The QSpec sessions cost about 17% more. The prose spec also said how things become SQL and an API, which most briefs do not,
   and the author of both specs wrote the requests and the checks.
-- Not tested with a fresh agent: the `ui` lens since draft 0.5; `states` events that carry data without a `do` of their own;
-  `assess` in its present wording; one change that must reach more than two outputs; and lenses used for a second app, where they should save the most.
+- **Lenses did carry the conventions of one app over to the next, and so did an example.** A second app, lending equipment, was built and then changed once,
+  three times each from a QSpec with the existing lenses, from a prose brief with the finished board app to follow, and from the brief alone.
+  All nine did what the spec says, and SQL, API and page agreed. With the lenses or the example, the SQL and API followed the board's conventions and came out nearly the same every time;
+  with the brief alone they did not, and nobody had told it to. QSpec cost least: $2.06 per copy, against $2.73 with the example and $2.27 with the brief alone.
+  After the change, one QSpec copy let an extended loan overlap another one, which the request had not mentioned but the other eight prevented.
+  It was a small app, three runs of each, and the author wrote both specs and the checks.
+- That test also covered the present `ui` lens, and `states` events that carry data without a `do` of their own. All three QSpec copies got those events right.
+  The `ui` lens turns every list of things with a choice field into columns, also where a plain sorted list was wanted. That is not settled yet.
+- Not tested with a fresh agent: `assess` in its present wording. Not tested at all: large apps, and people other than the author writing the specs.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.
