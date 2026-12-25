@@ -54,6 +54,13 @@ def suite(b):
     open(f,"w").write("limited a -5\naccount b\ntransfer 2026-01-01 a b 5\n"); t(["balance","a"],0,"-5.00\n"); t(["open","c"],0)
     n+=1
     if open(f).read()!="limited a -5.00\naccount b\ntransfer 2026-01-01 a b 5.00\naccount c\n": bad+=1; print("  FAIL whole money",open(f).read())
+    # arguments count by position, leading zeros are fine, and only \n, \r and NUL are refused in a note
+    open(f,"w").write("account a\naccount b\n")
+    t(["open","--floor"],0,""); t(["open","--floor","5"],2); t(["open","--file","--floor","-0"],0,"")
+    t(["transfer","a","b","007","2026-01-01","--file"],0,""); t(["transfer","a","b","00.01","2026-01-01","v\vf\fn\u0085l\u2028p\u2029"],0,"")
+    t(["transfer","a","b","1","2026-01-01","a\rb"],2); t(["balance","--floor"],0,"0.00\n"); t(["balance","b"],0,"7.01\n"); n+=1
+    want="account a\naccount b\naccount --floor\nlimited --file 0.00\ntransfer 2026-01-01 a b 7.00 --file\ntransfer 2026-01-01 a b 0.01 v\vf\fn\u0085l\u2028p\u2029\n"
+    if open(f,"rb").read()!=want.encode(): bad+=1; print("  FAIL position, zeros, notes",open(f,"rb").read())
     # rules hold after every line: a dip below the floor is refused, also when a later line makes up for it
     open(f,"w").write("limited a -1.00\naccount b\ntransfer 2026-02-01 a b 1.01\ntransfer 2026-01-01 b a 5.00\n")
     for cmd in (["balance"],["open","new"]): t(cmd,3,err="error bad_file: line 3")

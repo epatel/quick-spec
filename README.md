@@ -88,7 +88,7 @@ A draft; the notation still changes.
   In a second test, of `assess` in draft 0.6, another agent found all three planted faults while the programs' own tests passed.
   With the present wording, an agent found all 11 problems planted in the C, Rust and Python programs and an `accept` line, one of them only as suspected, again with every test passing.
   It wrongly said that a test did not cover a fault, when the test expected it. A second agent, given the untouched ledger, raised no false alarm. It did find a line in the Python lens
-  that the program does not follow and five places where the spec can be read in more than one way, and the first agent mentioned none of these. The lens line and two of the five places are now settled. One run each, with faults chosen by the author.
+  that the program does not follow and five places where the spec can be read in more than one way, and the first agent mentioned none of these. The lens line and all five places are now settled. One run each, with faults chosen by the author.
 - **QSpec has not been shown to beat plain prose.** One agent built the board's page from QSpec (draft 0.5), another from a prose brief with the same content.
   Of 29 checks fixed in advance, the prose page passed 29 and the QSpec page 28, with one partly met. The QSpec files were about 15% shorter,
   but the agent also had to read the language page. It was one agent on each side, and the author of both versions did the scoring.

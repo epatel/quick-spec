@@ -14,9 +14,11 @@ command "balance": print "{name} {balance}", each account, sorted by name
 command "log <name>": print "{on} {other account} {change} {balance so far}", each transfer from or to the account
   sorted by date, same date in the order created; single spaces; change is negative for money going out
 
+after the command, arguments count by position only: "open --floor" opens an account named "--floor", and a note may be "--file"
+
 write money as "-12.50": always two decimals as output, also in the store
   money is balance, floor, amount, change and balance so far
-  as input also without decimals, "12"; nothing else, so not "12.5", "+12" or "1,000"
+  as input also without decimals, "12", and with leading zeros, "007"; "-0" is 0; nothing else, so not "12.5", "+12" or "1,000"
   reading the store counts as input; the next change writes such money back with two decimals
 write date as "2026-02-28": a real calendar date
 

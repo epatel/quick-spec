@@ -16,7 +16,7 @@ thing Limited is Account
 thing Transfer
   on: date, years 1900 to 2100
   amount: int, 1 to 100000000000
-  note: text?, 1 to 60 characters, no line breaks and no NUL
+  note: text?, 1 to 60 characters, no line feed, carriage return or NUL
   -> from: Account
   -> to: Account
   rule from is not to
