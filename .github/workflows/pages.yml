@@ -4,7 +4,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: [site/**, QSPEC.md, WORKING.md, ext/**, lenses/**, .github/workflows/pages.yml]
+    paths: [site/**, LICENSE, QSPEC.md, WORKING.md, ext/**, lenses/**, .github/workflows/pages.yml]
   workflow_dispatch:
 
 permissions:

@@ -23,7 +23,7 @@ Do the steps in order. Do not commit, and do not build anything yet.
    ls -R "$tmp/qspec"
    ```
 
-   It holds only text: `QSPEC.md`, `WORKING.md`, and `.qspec` files in `ext/` and `lenses/`. If you see anything else, stop and tell the user.
+   It holds only text: `LICENSE`, `QSPEC.md`, `WORKING.md`, and `.qspec` files in `ext/` and `lenses/`. If you see anything else, stop and tell the user.
 2. New: copy `$tmp/qspec` into the project as `qspec/`.
    Update: compare it with the project's `qspec/` first (`diff -r`). Show the user which files differ, and copy only after a yes:
    they may have changed files on purpose. A line that only the project has may be their own, or one that the newer draft has dropped.

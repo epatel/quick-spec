@@ -146,3 +146,7 @@ A draft; the notation still changes.
   A third agent then added a field: the spec first, a new migration at the end, and the data of an old database kept. The lines about the answers in OpenAPI and about unknown ids in `model` were added afterwards and are not tested.
 - Not tested at all: large apps, and people other than the author writing the specs.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.
+
+## License
+
+[MIT](LICENSE)

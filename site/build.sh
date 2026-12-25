@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")/.."
 rm -rf _site
 mkdir -p _site/qspec
-cp -R QSPEC.md WORKING.md ext lenses _site/qspec/
+cp -R LICENSE QSPEC.md WORKING.md ext lenses _site/qspec/
 draft=$(sed -n '1s/^# QSpec, //p' QSPEC.md)
 [ -n "$draft" ]
 sed "s/{{draft}}/$draft/" site/index.html >_site/index.html
