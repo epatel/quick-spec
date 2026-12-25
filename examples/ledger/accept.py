@@ -54,6 +54,13 @@ def suite(b):
     open(f,"w").write("limited a -5\naccount b\ntransfer 2026-01-01 a b 5\n"); t(["balance","a"],0,"-5.00\n"); t(["open","c"],0)
     n+=1
     if open(f).read()!="limited a -5.00\naccount b\ntransfer 2026-01-01 a b 5.00\naccount c\n": bad+=1; print("  FAIL whole money",open(f).read())
+    # rules hold after every line: a dip below the floor is refused, also when a later line makes up for it
+    open(f,"w").write("limited a -1.00\naccount b\ntransfer 2026-02-01 a b 1.01\ntransfer 2026-01-01 b a 5.00\n")
+    for cmd in (["balance"],["open","new"]): t(cmd,3,err="error bad_file: line 3")
+    open(f,"w").write("limited a -1.00\naccount b\ntransfer 2026-02-01 b a 5.00\ntransfer 2026-01-01 a b 6.00\n"); t(["balance","a"],0,"-1.00\n")
+    # a file that may be written, in a folder where no new file can be made
+    os.chmod(d,0o555); t(["open","d"],4); t(["transfer","b","a","1","2026-01-01"],4); t(["balance","a"],0,"-1.00\n"); os.chmod(d,0o755)
+    open(f,"w").write("limited a -5.00\naccount b\ntransfer 2026-01-01 a b 5.00\n")
     os.chmod(f,0o444); t(["open","d"],4); t(["balance","a"],0,"-5.00\n"); os.chmod(f,0o644)
     for path,cmd in [(d,["balance"]),(d+"/missing/l.txt",["open","a"])]:
         n+=1; r=run(b,path,*cmd)
