@@ -1,3 +1,5 @@
+use ../ext/states
+
 lens sql
   ~ PostgreSQL, plain DDL, one file
   thing         => table {many}, snake_case, id as primary key

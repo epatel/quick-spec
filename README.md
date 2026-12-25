@@ -45,6 +45,7 @@ A plain line is exact. `~` leaves the how to the agent. `??` means undecided, so
 | Path | Holds |
 |---|---|
 | `QSPEC.md` | The language |
+| `initial-idea.md` | The note the project started from |
 | `WORKING.md` | Rules for an agent, so that the specs stay true while the code changes. Copy them into your project |
 | `ext/` | Extra words: `ui`, `api` and `cli` for one kind of output, `states` for things that move between states |
 | `lenses/` | `sql`, `rest`, `ui`, `c`, `rust`, and `program`, the base of the last two |
@@ -78,7 +79,8 @@ The last command runs the same checks on both programs, then compares them on 1,
 
 A draft; the notation still changes.
 
-- Agents that saw only the QSpec files built the ledger in C and in Rust, from draft 0.3. The two programs behave the same in the tests.
+- Agents that saw only the QSpec files built the ledger in C and in Rust, from draft 0.3, before the first commit here. The two programs behave the same in the tests.
+  Since then they have been fixed and extended with the spec, not built again, and no record of the first build is kept.
 - An agent given the spec and the programs found a planted mismatch, and two real bugs the tests had missed.
   In a second test, of `assess` in draft 0.6, another agent found all three planted faults while the programs' own tests passed. The wording has been made clearer since.
 - **QSpec has not been shown to beat plain prose.** One agent built the board's page from QSpec (draft 0.5), another from a prose brief with the same content.
@@ -90,4 +92,6 @@ A draft; the notation still changes.
   That is one run of each, on a small program, and every copy's `CLAUDE.md` pointed to the spec. A brief that nothing points to was not tested.
 - What can be recommended so far works with either notation: keep the spec in the repo, point to it from `CLAUDE.md`, change it with the code, and assess it.
 - The board page test found two gaps in the board spec: no way to set a due date, and an unclear card page. Both are fixed, but nothing has been built from the fixed spec.
-- Not tested yet: the board's API details, and the main idea, one spec with many lenses: whether QSpec helps when one change must reach several outputs.
+- Not tested with a fresh agent: the board's API details; the `sql`, `rest` and `ui` lenses; the `states` extension and the data its events carry;
+  `assess` in its present wording; and the main idea, one spec with many lenses: whether QSpec helps when one change must reach several outputs.
+- The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.

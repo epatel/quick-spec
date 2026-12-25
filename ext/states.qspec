@@ -2,10 +2,14 @@
 ext states
   word states <Thing.field>: the field is a choice, and it changes only by the moves listed under this line
     any other change fails with not_allowed "Cannot go from {from} to {to}", before the do's own fails
+    a move to the state the Thing is already in is a change too, allowed only if it is listed
     the field's default is where every Thing starts
   word from <state> to <state> by <event>: an allowed move, made by that event; "any" as the first state means every other state
     the event is a do whose first argument is the Thing; its other arguments are the data the event carries
     the data can be written on the move, as in a do: by ship(tracking: text, carrier: text?)
     an event on several moves carries the same data; it is enough to write it on one of them
     with a do of the same name, the data is that do's arguments, and the do says what happens
-    without one, the move is all the do there is: it sets the field, and stores each piece of data in the field of the Thing with the same name, if there is one
+    without one, the move is all the do there is: it sets the field, and stores each piece of data in the field of the Thing with the same name
+      data with no field of that name is a mistake in the spec; report it
+    where an event leads from one state to more than one, its data must say which: a piece named like the field, as in move(card, state)
+      the moves are checked against that piece, so not_allowed still comes before the do's own fails

@@ -1,4 +1,4 @@
-# QSpec, draft 0.7
+# QSpec, draft 0.8
 
 QSpec is a compact notation for telling an AI agent what to build.
 A **spec** says what exists, once. A **lens** says what each part of a spec becomes.
@@ -47,6 +47,7 @@ So does any delete that would break a `rule` or leave a `+` link empty.
 **Steps** in a `do` are pseudo code, run in order, all or nothing. `fail code "message" if ...` stops it.
 
 - `create Card(title) in board` makes a Card owned by `board`. `title` fills the field or link of that name; `title: x` fills it with `x`.
+- `delete card` deletes it, with what it owns. The links above say what happens to the rest.
 - An argument without a type takes it, with its constraints, from the field or link of the same name on the thing the `do` creates or changes.
 - A value that breaks a constraint is refused before the `do` starts.
 - A step that would break a `rule` stops the `do`. Add a `fail` to give it a code and message.
@@ -99,7 +100,7 @@ with Card                       # more about something that already exists
 ```
 # ledger.rust.qspec
 use ledger.cli
-accept "closed output is not reported": Rust hides it before the program starts
+accept "when standard output is closed before the start, lost output is not reported and the exit status is 0": Rust replaces a closed output with /dev/null before the program runs, and detecting that needs unsafe code
 ```
 
 - `accept` covers exactly the difference it describes, nothing near it.
@@ -110,7 +111,7 @@ accept "closed output is not reported": Rust hides it before the program starts
 ```
 lens sql
   ~ PostgreSQL, plain DDL
-  thing        => table {name}, plural snake_case
+  thing        => table {many}, snake_case
   field        => column {name}
   field: text  +> type text
   has          => foreign key {of.one}_id on the part, on delete cascade
@@ -119,6 +120,7 @@ lens sql
 
 - The left side matches a part of a spec: `thing`, `field`, `is`, `has`, `->`, `rule`, `do`, `argument`, `fail`.
 - Narrow it with a type (`field: text`), a count (`-> *`) or a name (`Card.due`).
+  A line with a name is about one app, so it goes in a lens kept with that app, not in a shared one.
 - `=>` only the most specific matching line applies; `+>` adds to the less specific one instead of replacing it.
   Name beats type or count, which beats a bare part. `*` also matches `+`, but `+` is more specific.
 - `{name}` is the matched part's name as written, `{one}` its singular, `{many}` its plural.
@@ -127,6 +129,7 @@ lens sql
 - A lens that has `use ext/ui` carries out those words as the extension defines them. It needs a line only to say more: `screen => ...`.
 - Where a detail file and a lens disagree, the detail file wins.
 - `id`, the link to the owner, constraints, defaults, steps and `~` lines come along with the part they sit on.
+  So do the arguments and fails of a `do`, in the form the language or format gives them, unless a line of their own matches them.
 - Any other part that no line matches is not produced. Report it.
 - `lens b is a` starts from lens `a`. For the same left side, `=>` in `b` replaces the line from `a` and `+>` adds to it.
 - If the target language reserves a name, put the thing's name in front (`ledger_open`) and report it.

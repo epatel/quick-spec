@@ -296,6 +296,14 @@
               "name": "keyword.control.qspec"
             }
           }
+        },
+        {
+          "match": "^\\s+(delete)\\s+(?=[a-z_])",
+          "captures": {
+            "1": {
+              "name": "keyword.control.qspec"
+            }
+          }
         }
       ]
     },

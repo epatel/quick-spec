@@ -75,7 +75,7 @@ class Spec:
                         self.load(used)
                 elif words[0] == "thing" and len(words) > 1:
                     block = "thing"
-                    current = self.things.setdefault(words[1], {"fields": {}, "rules": [], "file": path})
+                    current = self.things.setdefault(words[1], {"fields": {}, "all_fields": set(), "rules": [], "file": path})
                 elif words[0] == "do" and "(" in line:
                     m = re.match(r"do\s+(\w+)\((.*)\)", line)
                     if m:
@@ -88,6 +88,9 @@ class Spec:
                 continue
             text = line.strip()
             if block == "thing":
+                named = re.match(r"(?:has\s+|->\s*)?(\w+)\s*:", text)
+                if named:
+                    current["all_fields"].add(named.group(1))
                 m = re.match(r"(\w+)\s*:\s*([^,]+?)(?:\s*=\s*([\w-]+))?\s*(?:,.*)?$", text)
                 if m and "|" in m.group(2):
                     choices = [c.strip() for c in m.group(2).split("|")]
@@ -146,6 +149,22 @@ def analyse(spec, machine):
             data.setdefault(by, arguments)
         else:
             data.setdefault(by, [])
+
+    for by in events:
+        names = [name_of(p) for p in data[by]]
+        if by not in spec.dos and thing is not None:
+            for n in names:
+                if n not in thing["all_fields"]:
+                    problems.append(f"{by} carries {n}, but {machine['thing']} has no field {n} to store it in")
+        targets = {}
+        for f, t, b, _, _ in machine["moves"]:
+            if b == by:
+                targets.setdefault(f, set()).add(t)
+        if machine["field"] not in names:
+            for f, ts in targets.items():
+                if len(ts) > 1:
+                    problems.append(f"{by} leads from {f} to more than one state, so it must carry {machine['field']}")
+                    break
 
     moves = {}  # (from, to) -> [by]
     for f, t, by, _, number in machine["moves"]:
