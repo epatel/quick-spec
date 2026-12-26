@@ -5,10 +5,12 @@ lens sqlite is sql
   ~ the schema is a list of numbered migrations: files such as 001_start.sql in a folder of their own, or a list in the program that opens the database
     each one runs once, in a transaction, and PRAGMA user_version is the number of the last one that ran
     a change of the spec adds a migration at the end and keeps the data; one that is already there is never edited
+    a new column can bring its own check; a new check on a column that exists means making the table again and copying every row,
+    if other tables refer to it, with foreign keys switched off before that transaction starts, and foreign_key_check run before it ends
   thing            +> id is integer primary key
   field: text      +> type text, its limits as a check
   field: bool      +> type integer, 0 or 1, with a check
   field: decimal   +> type text, so that no digits are lost
   field: date      +> type text, "2026-02-28"
   field: datetime  +> type text in UTC, "2026-02-28T09:30:00Z"; a default of now is filled in the same form
-  ~ a field that holds JSON is text with a json_valid check
+  field: json      +> type text, with a json_valid check

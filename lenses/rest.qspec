@@ -6,7 +6,9 @@ lens rest
   ~ paths in lower case, :id is a path parameter
   thing  => schema {name}; GET /{many} and GET /{many}/:id
   field  => property {name}
+  thing: not stored => skip; what it owns has paths of its own, and no property for that owner
   field: decimal +> as text, "12.50", so that no digits are lost
+  field: json    +> as JSON, not as text with JSON in it; a schema the spec points to is used, not copied
   is     => allOf the parent schema
   has    => GET /{of.many}/:id/{name}; property {of.one}_id on the part
   ->     => property {name}_id
@@ -14,15 +16,26 @@ lens rest
   -> +   +> minItems 1
   rule   => line in the schema description
   do     => POST /{of.many}/:id/{name}; :id is the first argument, the others go in the body
+            DELETE /{of.many}/:id instead, when all it does is delete its first argument and it has no other; its fails do not matter
+              if two do's of a thing are like that, both stay POST
+            GET with the same path instead, when it changes nothing and only gives something back; the others are then query parameters
             answers 201 with what it creates, otherwise 200 with its first argument as it now is, or 204 if that is deleted
             a first argument that is filled with me is not sent: me stands in its place in the path, as in POST /users/me/save_trip
+            a do that gives something answers 200 with it: a thing or a list as elsewhere, a single value as { {name}: value }
+            when the first argument is not a thing, or there is none: POST or GET /{name}, and all arguments go in the body or the query
+            when it is a thing that is not stored: skip, since the server or the page does it by itself
   argument        => property {name}
   argument: thing => property {name}_id
   fail   => 422 with { code, message }; code invalid for a broken constraint, and for a broken rule that has no fail
   states => the allowed moves as a table in the description of the field; not_allowed is a 422 like any fail
             an event is a POST like any do, with its data in the body, also when the spec has no do for it
-  login  => security scheme for the whole API; 401 without it
-  allow  => 403 for others, on one thing, the parts under it, or a do; a line in the description
+  login  => security scheme for the whole API; 401 without it, code unauthorized
+            GET /{many}/me answers who "me" is, also for a thing that is unlisted
+  allow  => a line in the description; a list leaves out the rest
+            404 for a thing the caller may not read, for the parts under it and for a do on it, the same as if it did not exist, code not_found
+              that includes a thing given as another argument of a do
+            403 for a do the caller may not run on a thing they may read, code forbidden
+  unlisted => no GET /{many}
   filter => query parameter with the name of the property it filters by, such as assignee_id
   sort   => query parameter sort, one of the allowed values; a value with "desc" is written with - in front
   page   => query parameters limit and cursor; answers { items, next_cursor }, where other lists are plain arrays

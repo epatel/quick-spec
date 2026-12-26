@@ -1,6 +1,7 @@
 # Words for screens and interaction
 ext ui
   word screen <Name> shows <Thing>: a full view of one Thing; "shows Thing*" is a view of all of them
+    add ", over <Screen>" for a dialog or a card on top of another screen, which stays in view behind it
   word show <parts>: show only these parts, in this order; in a screen it decides for the thing that screen shows, whatever the thing's own show says
   word hide <parts>: never show these parts
   word group <parts> by <field>: one column or section per value of the field, in the order of its choices, also the empty ones

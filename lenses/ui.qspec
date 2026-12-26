@@ -5,6 +5,7 @@ lens ui
   ~ one self-contained HTML page with sample data in memory
   ~ calm, dense, works with keyboard and on a phone
   thing         => card-like block showing its fields
+  thing: not stored => the page itself or a part of it, not a card
   field         => label and value
   is            => the parent's fields first, then its own
   has           => list inside the owner
@@ -14,4 +15,4 @@ lens ui
   rule          => prevent it in the control when possible
   states        => offer only the moves allowed from the current state; elsewhere, such as a column to drop on, show that it is refused
                    an event that carries data asks for it before the move, in a small form
-  screen        => view with its own #address; the first one is the start page
+  screen        => view with its own #address; the first one is the start page; one that is over another is a dialog

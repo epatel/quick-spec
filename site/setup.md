@@ -54,7 +54,7 @@ and follow `qspec/WORKING.md` for every change: the spec first, then the code.
    - `#` is a note for people and never a requirement. Write a requirement as a plain line, indented under the line it adds to.
    - What is special for one output, such as screens, an API or a command line, goes in a file of its own, such as `spec/<name>.ui.qspec`.
 3. Write `spec/make.qspec` with one `make` line per output. Paths are relative to that file, so the lenses are at `../qspec/lenses/` and the project root is `../`.
-   Use a lens from `qspec/lenses/`. If none fits the project's language or framework, say so and offer to write a short one in `qspec/lenses/`.
+   Use a lens from `qspec/lenses/`. If none fits the project's language or framework, say so and offer to write a short one in `spec/`, next to the specs, so that an update of `qspec/` never touches it.
 4. Existing code: `into` names the folder or file where that code already is.
 
 ## Step 5: Report, and stop

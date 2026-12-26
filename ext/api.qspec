@@ -4,8 +4,9 @@ ext api
   word login <how> as <Thing>: how a caller proves who they are, and what they then are; "me" is that Thing
     "login none" for an open API, where there is no "me"
   word allow <who>: only they may read this thing or run this do
-    a list leaves out what the caller may not read
-    the parts of one thing, such as the notes of a loan, are refused when the caller may not read that thing
+    a list leaves out what the caller may not read, and asked for directly it does not exist, so that nobody learns that it does
+    the parts of one thing, such as the notes of a loan, do not exist either when the caller may not read that thing
+  word unlisted: no path lists these things; one that the caller may read is still reached by its id, or as the owner of something
   word filter by <fields>: a list can be narrowed by these
   word sort by <fields>: a list can be ordered by these; the first is the default
     add "desc" for the reverse order; a caller can choose only what is written here

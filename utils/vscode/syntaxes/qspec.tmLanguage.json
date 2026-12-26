@@ -88,7 +88,7 @@
         },
         {
           "name": "support.type.qspec",
-          "match": "(?<=: )(?:text|int|decimal|bool|datetime|date)\\b"
+          "match": "(?<=: )(?:not stored|text|int|decimal|bool|datetime|date|json)\\b"
         },
         {
           "match": "\\b([A-Z]\\w*)(?:\\.(\\w+))?",
@@ -208,9 +208,12 @@
           }
         },
         {
-          "match": "^(accept)(?=\\s)",
+          "match": "^(?:(accept)|\\s+(unspecified))(?=\\s)",
           "captures": {
             "1": {
+              "name": "keyword.control.qspec"
+            },
+            "2": {
               "name": "keyword.control.qspec"
             }
           }
@@ -227,7 +230,7 @@
           }
         },
         {
-          "match": "^(screen)\\s+([A-Za-z_][\\w-]*)\\s+(shows)\\s+([A-Z]\\w*)([?*+])?",
+          "match": "^(screen)\\s+([A-Za-z_][\\w-]*)\\s+(shows)\\s+([A-Z]\\w*)([?*+])?(?:,\\s+(over)\\s+([A-Z]\\w*))?",
           "captures": {
             "1": {
               "name": "support.function.qspec"
@@ -243,6 +246,12 @@
             },
             "5": {
               "name": "keyword.operator.qspec"
+            },
+            "6": {
+              "name": "support.function.qspec"
+            },
+            "7": {
+              "name": "entity.name.type.qspec"
             }
           }
         }
@@ -352,7 +361,7 @@
           }
         },
         {
-          "match": "^\\s+(\\w+)(:)\\s+(?:(text|int|decimal|bool|datetime|date)\\b|([A-Z]\\w*))([?*+])?",
+          "match": "^\\s+(\\w+)(:)\\s+(?:(text|int|decimal|bool|datetime|date|json)\\b|([A-Z]\\w*))([?*+])?",
           "captures": {
             "1": {
               "name": "variable.other.member.qspec"
@@ -390,7 +399,7 @@
         },
         {
           "name": "storage.modifier.qspec",
-          "match": "(?<=, )(?:unique\\b|max(?= \\d))"
+          "match": "(?<=, )(?:unique\\b|not stored\\b|max(?= \\d))"
         }
       ]
     },
@@ -454,8 +463,11 @@
           }
         },
         {
-          "match": "^\\s+(screen|show|hide|group|sort|label|empty|on|go|confirm|fill|version|login|allow|filter|page|limit|program|option|command|print|write|store|line|exit)(?=\\s+\\S)",
+          "match": "^\\s+(screen|show|hide|group|sort|label|empty|on|go|confirm|fill|version|login|allow|unlisted|filter|page|limit|program|option|command|print|write|store|line|exit)(?=\\s+\\S)|^\\s+(unlisted)\\s*$",
           "captures": {
+            "2": {
+              "name": "support.function.qspec"
+            },
             "1": {
               "name": "support.function.qspec"
             }

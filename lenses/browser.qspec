@@ -4,11 +4,14 @@ use ../ext/api
 # The page of an app that has a server. For a page on its own, with sample data, use lens ui.
 lens browser is ui
   ~ one HTML page, a style sheet and plain ES modules; no build step and no dependencies
-  ~ all data comes from the API that lens rest, or a lens built on it, makes from the same spec, at the same address as the page; no sample data
+  ~ all data comes from the API that lens rest, or a lens built on it, makes from the same spec, at the same address as the page; the server gives the page at /; no sample data
     the spec's API detail file, if there is one, says how to log in, which lists come in pages, and what is hidden
   ~ one module has all the fetch calls, and one module each screen
   ~ text from the server goes in as text, never as HTML
-  do       +> a fetch call to its path in lens rest; its control is off while it waits, and the page then shows what the server answered
+  ~ each value kept in localStorage is read so that a missing, old or broken one gives the default, never an error
+  do       +> a fetch call to its path in lens rest, or in the app's own lens; its control is off while it waits, and the page then shows what the server answered
+              a do whose first argument is a thing that is not stored calls no path: the page does it by itself, when the spec says
   fail     => the server's message next to the control, input kept
               when the server cannot be reached, a message that says so, in the same place
-  screen   => a section of the one page, shown and hidden without an address of its own; the first one is shown at the start
+  allow    => a control is offered only to those who may use it, as far as the page can tell from "me"; the server decides
+  screen   => a section of the one page, shown and hidden without an address of its own; the first one is shown at the start; one that is over another is a dialog element

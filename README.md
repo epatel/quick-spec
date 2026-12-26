@@ -144,6 +144,14 @@ A draft; the notation still changes.
 - **Lenses can build on lenses.** `fastapi` starts from `rest` and `sqlite` from `sql`. A fresh agent built a small app with a server and a page from them (draft 0.11), and another built a kiln controller with `model`.
   The model passed all 49 checks and the page all of its checks in Chrome. The server passed 72 of 74: an id or a cursor that cannot exist gave a bare error. The lens now covers that, and a second build from it no longer had the fault.
   A third agent then added a field: the spec first, a new migration at the end, and the data of an old database kept. The lines about the answers in OpenAPI and about unknown ids in `model` were added afterwards and are not tested.
+- **Draft 0.12 comes from use in a real project**, a FastAPI and SQLite app that already existed. It adds `not stored`, `json`, names for a `do`, its arguments and its fails in a lens, lenses that belong to one app,
+  and an `assess` that lists what it covers and keeps behaviour and form apart. In `rest`, a `do` that only deletes is now DELETE and one that only reads is GET, and what a caller may not read is 404 instead of 403.
+  An agent that assessed a copy of that project found all four planted faults, which its tests missed, and a fifth in a deploy script that no `make` line covers. It took nothing that is `not stored` for a missing table or path.
+  Other agents built a room booking app and a server for the DELETE and GET rules, and met all 46 and 39 checks. Their reports led to more changes, such as `GET /people/me` for who is logged in,
+  so the booking app was built once more from the result: 47 of 47, and its page then offered only what each person may do. The specs, the faults and the checks are the author's.
+- **Code that no spec covers now has a place.** An agent was asked to fix a real layout bug in that project's page, in a part without a spec, and the request did not mention specs. It fixed the bug, wrote one spec line for what was asked,
+  and noted the rest of the area as `unspecified` under the `make` line. A second agent, which assessed the result, saw that another such line, added as a trap, named nothing that exists, reported none of the listed parts as faults,
+  and named the other parts that have no spec. One run each. That a `make` line carried out again leaves such parts alone is not tested, nor is the word `over` for dialogs.
 - Not tested at all: large apps, and people other than the author writing the specs.
 - The numbers above come from runs outside this repository. Their transcripts and scoring are not kept here.
 

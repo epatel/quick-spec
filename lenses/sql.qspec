@@ -3,13 +3,15 @@ use ../ext/states
 lens sql
   ~ PostgreSQL, plain DDL, one file
   thing         => table {many}, snake_case, id as primary key
+  thing: not stored => skip; what it owns gets no foreign key to it
   field         => column {name}, not null unless optional
   field: a | b  +> type text with a check constraint
+  field: json   +> type jsonb
   is            => table of its own; id is also a foreign key to the parent table, on delete cascade
   has           => foreign key {of.one}_id on the part, on delete cascade
   ->            => foreign key column {name}_id
   -> *          => join table {of.one}_{many}, with {of.one}_id and {one}_id
   -> +          +> "at least one" is left to the application
-  rule          => check constraint if one row is enough, otherwise a comment
+  rule          => check constraint if one row is enough, a unique index if that says it, otherwise a comment inside the table it is about
   do            => skip
   states        => a comment listing the allowed moves; the application checks them
